@@ -7,3 +7,4 @@ data/*
 dist/
 .env
 data/fulltext_cache/
+data/article_cache/

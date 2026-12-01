@@ -230,6 +230,22 @@ class TestTopFeedSources(unittest.TestCase):
         self.assertFalse(_feed_eligible(launch))
         self.assertFalse(is_feed_relevant("Introducing GPT-5\nA new flagship model"))
 
+    def test_top_source_ai_incident_without_named_technique(self):
+        text = "Google describes how an internal Gemini deployment was abused and credentials were exposed"
+        self.assertTrue(
+            is_feed_relevant(text, source_name="Google Security Blog", source_id="google_security")
+        )
+
+    def test_top_source_classic_chrome_note_stays_out(self):
+        text = "Chrome adds a new certificate check for enterprise browsers"
+        self.assertFalse(
+            is_feed_relevant(text, source_name="Google Security Blog", source_id="google_security")
+        )
+
+    def test_deepfake_fraud_campaign_is_relevant(self):
+        text = "Police said a deepfake fraud campaign impersonated the CFO and stole $12 million."
+        self.assertTrue(is_feed_relevant(text))
+
     def test_top_ai_security_stays_eligible(self):
         from trendwatcher.feed import _feed_eligible
 

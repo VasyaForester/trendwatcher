@@ -7,11 +7,13 @@ from sqlalchemy import select
 from ..config import SourceConfig, load_sources
 from ..db import Document, get_session, init_db
 from ..enrichment.candidates import load_trend_candidates
-from ..enrichment.tagger import enrich
+from ..enrichment.doc_type import is_top_source
+from ..enrichment.tagger import enrich, is_ai_related
 from ..relevance.editorial import cluster_event_key
 from ..relevance.triage import log_reject, triage_document
 from ..tbsf.batch import apply_tbsf
 from . import arxiv, bingnews, gnews, hn, html_article, nvd, rss, telegram, watch, x
+from .article_text import fetch_article_text, reset_article_budget
 from .dedup import normalize_url
 from .health import record_fetch
 from .resolve import is_aggregator_url
@@ -66,13 +68,33 @@ def ingest_source(source: SourceConfig, session) -> tuple[int, int]:
             duplicates += 1
             continue
         text = f"{item['title']}\n{item['summary']}"
+        role = source.resolved_role()
         decision, reason = triage_document(
             text,
-            role=source.resolved_role(),
+            role=role,
             source_name=source.name,
             source_id=source.id,
             filter_ai=source.filter_ai,
         )
+        body = ""
+        if decision == "review" and source.type not in {"arxiv", "nvd"}:
+            priority = "high" if is_top_source(source.id) or role == "discovery" else "normal"
+            fetched = fetch_article_text(url, priority=priority)
+            if fetched:
+                body = fetched
+                decision, reason = triage_document(
+                    f"{text}\n{body}",
+                    role=role,
+                    source_name=source.name,
+                    source_id=source.id,
+                    filter_ai=source.filter_ai,
+                )
+                if (
+                    decision == "review"
+                    and reason == "top_source"
+                    and not is_ai_related(f"{text}\n{body}")
+                ):
+                    decision, reason = "reject", "fulltext_not_ai"
         if decision == "reject":
             rejected += 1
             log_reject(
@@ -80,12 +102,15 @@ def ingest_source(source: SourceConfig, session) -> tuple[int, int]:
                 title=item["title"],
                 summary=item.get("summary") or "",
                 source_id=source.id,
-                role=source.resolved_role(),
+                role=role,
                 reason=reason,
                 published_at=str(item.get("published_at") or ""),
             )
             continue
-        meta = enrich(item["title"], item["summary"], source.source_type, source.id)
+        enrich_summary = item["summary"] or ""
+        if body:
+            enrich_summary = f"{enrich_summary}\n{body[:6000]}"
+        meta = enrich(item["title"], enrich_summary, source.source_type, source.id)
         severity = meta["severity"]
         if item.get("cvss") is not None:
             severity = max(severity, item["cvss"] / 10.0)
@@ -98,6 +123,7 @@ def ingest_source(source: SourceConfig, session) -> tuple[int, int]:
             url=url or item["url"],
             title=item["title"],
             summary=item["summary"],
+            full_text=body[:20000] or None,
             published_at=item["published_at"],
             trust=source.trust,
             severity=round(severity, 3),
@@ -151,6 +177,7 @@ def retag_all() -> None:
 
 def run_all() -> None:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
+    reset_article_budget()
     init_db()
     sources = load_sources()
     with get_session() as session:

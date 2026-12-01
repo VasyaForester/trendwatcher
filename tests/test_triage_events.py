@@ -56,6 +56,36 @@ class TestTriageKeepsBorderline(unittest.TestCase):
         self.assertNotEqual(incident, "reject")
         self.assertNotEqual(tool, "reject")
 
+    def test_new_attack_wording_is_review_not_reject(self):
+        decision, reason = triage_document(
+            "Researchers uncover a new attack on enterprise AI systems",
+            role="discovery",
+            source_id="gnews_ai_security",
+            filter_ai=True,
+        )
+        self.assertEqual(decision, "review")
+        self.assertNotEqual(reason, "off_topic")
+
+    def test_top_source_without_known_technique_is_review(self):
+        decision, reason = triage_document(
+            "Google describes how an internal Gemini deployment was abused",
+            role="primary",
+            source_id="google_security",
+            filter_ai=True,
+        )
+        self.assertEqual(decision, "review")
+        self.assertEqual(reason, "top_source")
+
+    def test_top_source_product_launch_is_still_reject(self):
+        decision, reason = triage_document(
+            "Introducing Gemini, a flagship model with a 20% benchmark gain",
+            role="primary",
+            source_id="google_security",
+            filter_ai=True,
+        )
+        self.assertEqual(decision, "reject")
+        self.assertEqual(reason, "obvious_noise")
+
     def test_framework_update_is_kept(self):
         decision, _reason = triage_document(
             "OWASP GenAI published an updated taxonomy of agent attack techniques and test controls",

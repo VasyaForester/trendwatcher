@@ -12,9 +12,16 @@ import json
 from ..config import DATA_DIR
 import re
 
+from ..enrichment.doc_type import is_top_source
 from ..enrichment.tagger import is_ai_related
-from .classifier import _PRODUCT_NOISE, _SURFACE_HINT, is_cheap_reject, is_relevance_candidate
-from .materiality import passes_materiality, supported_language
+from .classifier import (
+    _PRODUCT_NOISE,
+    _RECALL_HINT,
+    _SURFACE_HINT,
+    is_cheap_reject,
+    is_relevance_candidate,
+)
+from .materiality import _GENERIC_RX, assess, passes_materiality, supported_language
 
 _ATTACKISH_RX = re.compile(
     r"exploit|vulnerabilit|proof of concept|\bpoc\b|exfiltrat|bypass|0-click|zero-day|sandbox escape",
@@ -26,7 +33,7 @@ _AIISH_RX = re.compile(
 )
 
 REJECT_LOG = DATA_DIR / "archive" / "reject_sample.jsonl"
-MAX_REJECT_LINES = 400
+MAX_REJECT_LINES = 2000
 
 
 def triage_document(
@@ -42,23 +49,30 @@ def triage_document(
         return "include", "source_unfiltered"
     if not supported_language(text):
         return "reject", "language"
-    if _PRODUCT_NOISE.search(text or "") or (
-        is_cheap_reject(text)
-        and not is_relevance_candidate(text, tags, source_name=source_name, source_id=source_id)
-    ):
-        return "reject", "obvious_noise"
+    top = is_top_source(source_id)
+    product = bool(_PRODUCT_NOISE.search(text or ""))
     candidate = is_relevance_candidate(
         text, tags, source_name=source_name, source_id=source_id
     )
+    # Top-источник не выбрасываем по словарю. Анонс модели по-прежнему шум.
+    if product or (is_cheap_reject(text) and not candidate and not top):
+        return "reject", "obvious_noise"
     material = passes_materiality(
         text, role=role, source_name=source_name, source_id=source_id
     )
     if candidate and material:
         return "include", "confirmed"
+    if top and not product:
+        return "review", "top_source"
     borderline = bool(
         _SURFACE_HINT.search(text or "")
         or (_ATTACKISH_RX.search(text or "") and _AIISH_RX.search(text or ""))
         or (role in {"primary", "expert"} and is_ai_related(text))
+        or (
+            is_ai_related(text)
+            and _RECALL_HINT.search(text or "")
+            and not _GENERIC_RX.search(text or "")
+        )
     )
     if candidate or borderline:
         return "review", "borderline"
@@ -75,11 +89,14 @@ def log_reject(
     reason: str,
     published_at: str = "",
 ) -> None:
-    """Первичные источники пишем всегда, общие — стратифицированная выборка."""
-    if role != "primary":
+    """Primary, expert и top пишем всегда. Discovery — каждая вторая запись."""
+    if role not in {"primary", "expert"} and not is_top_source(source_id):
         digest = hashlib.sha256((url or title).encode("utf-8")).hexdigest()
-        if int(digest[:2], 16) % 5 != 0:
+        if int(digest[:2], 16) % 2 != 0:
             return
+    verdict = assess(
+        f"{title}\n{summary}", role=role or "expert", source_id=source_id
+    )
     REJECT_LOG.parent.mkdir(parents=True, exist_ok=True)
     row = {
         "url": url,
@@ -89,6 +106,9 @@ def log_reject(
         "role": role,
         "reason": reason,
         "published_at": published_at,
+        "topic_relevance": round(verdict.topic_relevance, 2),
+        "concreteness": round(verdict.concreteness, 2),
+        "classes": list(verdict.classes),
     }
     lines: list[str] = []
     if REJECT_LOG.is_file():

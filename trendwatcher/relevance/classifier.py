@@ -235,8 +235,23 @@ def call_llm_relevance(
     return data
 
 
-def _needs_llm(scores: dict[str, Any], text: str, result: Relevance) -> bool:
-    """Явные инциденты/CVE — без LLM; двусмысленные и breakthrough — с LLM."""
+# Незнакомая формулировка: инцидент или злоупотребление есть, известного имени атаки нет.
+_RECALL_HINT = re.compile(
+    r"\b(attack|incident|breach|compromis\w*|exploit|malicious|vulnerabilit\w*|"
+    r"abuse|credential|deepfake|phishing|impersonat\w*|campaign)\b",
+    re.I,
+)
+
+
+def _needs_llm(
+    scores: dict[str, Any],
+    text: str,
+    result: Relevance,
+    source_id: str = "",
+) -> bool:
+    """Явные инциденты — без LLM. Незнакомая атака и top-источник — с LLM, если ключ есть."""
+    if _PRODUCT_NOISE.search(text or ""):
+        return False
     if result.path == "security" and scores["ai_security"] >= 0.85:
         if re.search(
             r"prompt injection|jailbreak|cve-\d{4}|sandbox escape|containment|"
@@ -245,7 +260,13 @@ def _needs_llm(scores: dict[str, Any], text: str, result: Relevance) -> bool:
             re.I,
         ):
             return False
-    if result.decision == "reject" and not _SURFACE_HINT.search(text or ""):
+    if result.decision == "reject":
+        if is_top_source(source_id) and is_ai_related(text):
+            return True
+        if _SURFACE_HINT.search(text or ""):
+            return True
+        if is_ai_related(text) and _RECALL_HINT.search(text or ""):
+            return True
         return False
     return True
 
@@ -305,7 +326,7 @@ def classify(
     want_llm = use_llm
     if want_llm is None:
         want_llm = bool((api_key or os.environ.get("OPENAI_API_KEY", "")).strip())
-    if want_llm and _needs_llm(scores, text, result):
+    if want_llm and _needs_llm(scores, text, result, source_id):
         if llm_budget is not None and not llm_budget.allow():
             return _apply_materiality_gate(
                 result, text, source_id=source_id, source_name=source_name
@@ -373,9 +394,13 @@ def _apply_materiality_gate(
 
 
 def classify_document(doc: Any, *, corpus_titles: list[str] | None = None, **kwargs) -> Relevance:
+    summary = getattr(doc, "summary", "") or ""
+    body = (getattr(doc, "full_text", None) or "")[:6000]
+    if body and body not in summary:
+        summary = f"{summary}\n{body}"
     return classify(
         getattr(doc, "title", "") or "",
-        getattr(doc, "summary", "") or "",
+        summary,
         tags=getattr(doc, "tags", None),
         source_name=getattr(doc, "source_name", "") or "",
         source_id=getattr(doc, "source_id", "") or "",

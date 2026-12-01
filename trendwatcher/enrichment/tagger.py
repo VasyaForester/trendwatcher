@@ -119,6 +119,10 @@ def is_feed_relevant(
     # Весь источник — AI security (стандарты/фреймворки), не общий вендорный блог.
     if source_id in {"owasp_genai", "mitre_atlas"}:
         return True
+    # Кампания с дипфейком или сгенерированным фишингом — отдельное направление,
+    # даже если в тексте нет слов LLM или agent.
+    if _ABUSE_EVENT_RX.search(text or ""):
+        return True
 
     tag_set = set(tags) if tags is not None else set(extract_tags(text))
     ai_native = tag_set & _AI_NATIVE_TAGS
@@ -164,7 +168,54 @@ def is_feed_relevant(
     # Голое «AI»: только AI-native security, не кампусное surveillance и не SharePoint.
     if has_soft_ai and has_ai_native_event:
         return True
+    # Top-источник: security-событие про AI читаем, даже если техника ещё без имени.
+    # Продуктовый анонс и классический CVE без AI сюда не попадают.
+    if (
+        is_top_source(source_id)
+        and is_ai_related(text)
+        and _TOP_SECURITY_RX.search(text or "")
+    ):
+        return True
     return False
+
+
+_TOP_SECURITY_RX = re.compile(
+    r"incident|breach|vulnerabilit|attack|exploit|advisory|compromis|abus|"
+    r"jailbreak|injection|exfiltrat|malicious",
+    re.I,
+)
+_ABUSE_EVENT_RX = re.compile(
+    r"(deepfake|voice clon).{0,70}(fraud|scam|phish|impersonat|campaign)|"
+    r"(fraud|scam|phishing) campaign.{0,50}(deepfake|generative ai|\bllm\b)|"
+    r"wormgpt|fraudgpt|"
+    r"(ai|llm)[- ](generated|assisted) (phishing|malware|fraud).{0,40}(campaign|stole|stolen|victim)",
+    re.I,
+)
+_ATTACK_LANE_RX = re.compile(
+    r"prompt injection|jailbreak|poisoning|sandbox escape|model (theft|extraction)|"
+    r"\bmcp\b.{0,30}(vulnerab|exploit|attack)|agent hijack",
+    re.I,
+)
+
+
+def monitor_lane(text: str, tags: list[str] | None = None, source_type: str = "") -> str:
+    """Три направления мониторинга. Пустая строка — материал вне этих трёх."""
+    tag_set = set(tags or [])
+    if source_type == "research":
+        return "research"
+    abuse_tags = {"deepfake_fraud", "malware_abuse", "autonomous_cyber_offense"}
+    attack_tags = _AI_NATIVE_TAGS | {"data_exfiltration", "model_theft"}
+    abuse = bool(tag_set & abuse_tags) or bool(_ABUSE_EVENT_RX.search(text or ""))
+    attack = bool(tag_set & attack_tags) or bool(_ATTACK_LANE_RX.search(text or ""))
+    if attack and abuse:
+        return "attack" if (tag_set & _AI_NATIVE_TAGS or _ATTACK_LANE_RX.search(text or "")) else "abuse"
+    if attack:
+        return "attack"
+    if abuse:
+        return "abuse"
+    if source_type == "standards":
+        return "research"
+    return ""
 
 
 def extract_tags(text: str) -> list[str]:

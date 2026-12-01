@@ -110,6 +110,12 @@
   .rel-signal { outline: 1px solid rgba(255,107,122,.45); border-radius: 8px; padding: 8px 6px; }
   .rel-reason { font-size: 11px; color: var(--muted); margin-top: 3px; }
   .empty { color: var(--muted); font-size: 13px; padding: 12px 0; }
+  .feed-check { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+  .feed-more { background: var(--panel2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 7px 12px; cursor: pointer; }
+  .feed-more:hover { border-color: var(--accent); }
+  .lane-attack { color: var(--red); }
+  .lane-abuse { color: var(--orange); }
+  .lane-research { color: var(--accent); }
   .trend-brief { margin-bottom: 18px; }
   .trend-brief .brief-body { font-size: 13.5px; line-height: 1.65; color: var(--text); }
   .trend-brief .brief-body p { margin-bottom: 12px; }
@@ -150,9 +156,15 @@
   </header>
 
   <div class="panel" style="margin-bottom:18px">
-    <h2>Лента <span class="hint">security-события · breakthrough-поверхности · TOP · ≤25% CVE</span></h2>
+    <h2>Лента <span class="hint">сначала 15 · до 150 · три направления · ≤25% CVE</span></h2>
     <div class="controls">
       <select id="tagFilter"><option value="">Все теги</option></select>
+      <select id="laneFilter">
+        <option value="">Все направления</option>
+        <option value="attack">Атаки на AI</option>
+        <option value="abuse">AI как инструмент атаки</option>
+        <option value="research">Исследования и стандарты</option>
+      </select>
       <select id="typeFilter">
         <option value="">Все типы</option>
         <option value="top">TOP</option>
@@ -165,8 +177,10 @@
         <option value="breakthrough">Breakthrough</option>
       </select>
       <input type="text" id="searchBox" placeholder="Поиск по заголовку и тексту…">
+      <label class="feed-check"><input type="checkbox" id="hideCve"> без CVE</label>
     </div>
     <div id="feed"><div class="empty">Загрузка…</div></div>
+    <button type="button" id="feedMore" class="feed-more" hidden>Показать ещё</button>
   </div>
 
   <div class="signals-grid">
@@ -452,7 +466,14 @@ const POC_STATUS = {
   OUT_OF_SCOPE: "вне области",
   INSUFFICIENT_EVIDENCE: "мало данных",
 };
-const FEED_LIMIT = 15;
+const FEED_PAGE = 15;
+const FEED_MAX = 150;
+let feedShown = FEED_PAGE;
+const LANE_LABEL = {
+  attack: "атака на AI",
+  abuse: "AI как инструмент",
+  research: "исследование",
+};
 const ARTIFACT_STATUS = {
   verified: "репозиторий проверен",
   found: "репозиторий найден, запуск не проверялся",
@@ -705,7 +726,9 @@ function toggleCandidate(i) {
 
 function populateTagFilter() {
   const tags = new Set();
-  DATA.feed.forEach(d => d.tags.forEach(t => tags.add(t)));
+  DATA.feed.forEach(d => (d.tags || []).forEach(t => {
+    if (!String(t).startsWith("lane:")) tags.add(t);
+  }));
   const tagFilter = document.getElementById("tagFilter");
   [...tags].sort().forEach(tag => {
     const opt = document.createElement("option");
@@ -715,35 +738,58 @@ function populateTagFilter() {
 }
 
 let searchTimer;
+function isCveItem(d) {
+  const title = String(d.title || "");
+  return d.doc_type === "vulnerability" || d.source_type === "vulnerability" || /^CVE-/i.test(title);
+}
 function renderFeed() {
   const tag = document.getElementById("tagFilter").value;
   const type = document.getElementById("typeFilter").value;
+  const lane = document.getElementById("laneFilter").value;
+  const hideCve = document.getElementById("hideCve").checked;
   const q = document.getElementById("searchBox").value.trim().toLowerCase();
   const items = DATA.feed.filter(d =>
-    (!tag || d.tags.includes(tag)) &&
+    (!tag || (d.tags || []).includes(tag)) &&
+    (!lane || d.monitor_lane === lane) &&
+    (!hideCve || !isCveItem(d)) &&
     (!type || d.doc_type === type || (type === "breakthrough" && d.relevance_class === "breakthrough")) &&
     (!q || (d.title + " " + d.summary).toLowerCase().includes(q))
   );
-  const shown = items.slice(0, FEED_LIMIT);
+  const shown = items.slice(0, Math.min(feedShown, FEED_MAX));
   const el = document.getElementById("feed");
-  if (!shown.length) { el.innerHTML = '<div class="empty">Ничего не найдено</div>'; return; }
+  const more = document.getElementById("feedMore");
+  if (!shown.length) {
+    el.innerHTML = '<div class="empty">Ничего не найдено</div>';
+    if (more) more.hidden = true;
+    return;
+  }
   el.innerHTML = shown.map(d => `
     <div class="feed-item${d.relevance_decision==='signal' ? ' rel-signal' : ''}">
       <span class="type-badge t-${d.doc_type}">${d.doc_type}</span>
+      ${d.monitor_lane ? `<span class="lane-${d.monitor_lane}">${LANE_LABEL[d.monitor_lane] || ""}</span>` : ""}
       ${d.relevance_class === "breakthrough" ? `<span class="type-badge t-breakthrough">breakthrough</span>` : ""}
-      <a href="${d.url}" target="_blank" rel="noopener" style="color:var(--text);text-decoration:none;font-weight:600">${d.title}</a>
+      <a href="${d.url}" target="_blank" rel="noopener" style="color:var(--text);text-decoration:none;font-weight:600">${esc(d.title)}</a>
       ${d.relevance_reason ? `<div class="rel-reason">${esc(d.relevance_reason)}</div>` : ""}
       <div class="meta" style="margin-top:4px;display:flex;gap:6px;flex-wrap:wrap;font-size:11px;color:var(--muted)">
-        <span>${d.source_name}</span><span>·</span><span>${fmtDate(d.published_at)}</span>
-        ${d.tbsf_score != null ? `<span class="score ${d.tbsf_level==='🔴'?'tbsf-priority':d.tbsf_level==='🟡'?'tbsf-reserve':'tbsf-low'}">${d.tbsf_level} ${d.tbsf_score}%</span>` : ""}
-        ${d.tags.slice(0,4).map(t => `<span class="chip tag" onclick="filterTag('${t}')">${t}</span>`).join("")}
+        <span>${esc(d.source_name)}</span><span>·</span><span>${fmtDate(d.published_at)}</span>
+        ${d.tbsf_score != null ? `<span class="score ${d.tbsf_level==='🔴'?'tbsf-priority':d.tbsf_level==='🟡'?'tbsf-reserve':'tbsf-low'}">${esc(d.tbsf_level)} ${d.tbsf_score}%</span>` : ""}
+        ${(d.tags || []).slice(0,4).map(t => `<span class="chip tag" onclick="filterTag('${t}')">${esc(t)}</span>`).join("")}
       </div>
     </div>`).join("");
+  if (more) {
+    const capped = Math.min(items.length, FEED_MAX);
+    more.hidden = shown.length >= capped;
+    more.textContent = `Показать ещё (${shown.length} из ${capped})`;
+  }
+}
+function resetFeedPage() {
+  feedShown = FEED_PAGE;
+  renderFeed();
 }
 
 function filterTag(tag) {
   document.getElementById("tagFilter").value = tag;
-  renderFeed();
+  resetFeedPage();
   document.getElementById("feed").scrollIntoView({ behavior: "smooth" });
 }
 
@@ -777,10 +823,16 @@ function esc(s) {
     .replace(/"/g, "&quot;");
 }
 
-document.getElementById("tagFilter").addEventListener("change", renderFeed);
-document.getElementById("typeFilter").addEventListener("change", renderFeed);
+document.getElementById("tagFilter").addEventListener("change", resetFeedPage);
+document.getElementById("typeFilter").addEventListener("change", resetFeedPage);
+document.getElementById("laneFilter").addEventListener("change", resetFeedPage);
+document.getElementById("hideCve").addEventListener("change", resetFeedPage);
+document.getElementById("feedMore").addEventListener("click", () => {
+  feedShown = Math.min(feedShown + FEED_PAGE, FEED_MAX);
+  renderFeed();
+});
 document.getElementById("searchBox").addEventListener("input", () => {
-  clearTimeout(searchTimer); searchTimer = setTimeout(renderFeed, 250);
+  clearTimeout(searchTimer); searchTimer = setTimeout(resetFeedPage, 250);
 });
 
 document.getElementById("restoreSignals")?.addEventListener("click", restoreHiddenSignals);

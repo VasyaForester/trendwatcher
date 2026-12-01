@@ -570,7 +570,7 @@ sources:
     source_type: news
     trust: 0.55
     filter_ai: true
-    max_results: 56
+    max_results: 72
     queries:
       - '"indirect prompt injection" (exfiltrate OR credential OR poison OR "tool call") when:14d'
       - '"prompt injection" (PoC OR exploit OR bypass OR demonstrated) (agent OR LLM OR MCP) when:14d -webinar'
@@ -590,6 +590,9 @@ sources:
       - '"prompt injection" when:14d -webinar'
       - '("tool poisoning" OR "RAG poisoning" OR "malicious skill") when:14d'
       - '"indirect prompt injection" when:14d'
+      - '("deepfake" OR "AI-generated" OR "AI-assisted") (phishing OR fraud OR malware OR impersonation) (campaign OR stole OR victim) when:14d -webinar'
+      - '(compromised OR "malicious integration" OR "credential exposure") ("AI agent" OR MCP OR LLM) when:14d'
+      - 'autonomous (cyberattack OR "cyber attack" OR intrusion) (AI OR LLM OR agent) when:14d -webinar'
 
   - id: bing_ai_security
     role: discovery
@@ -598,7 +601,7 @@ sources:
     source_type: news
     trust: 0.5
     filter_ai: true
-    max_results: 40
+    max_results: 56
     queries:
       - '"indirect prompt injection" (exfiltrate OR credential OR poison)'
       - '"prompt injection" (PoC OR exploit OR bypass) (agent OR LLM OR MCP)'
@@ -617,6 +620,9 @@ sources:
       - '"prompt injection"'
       - '("tool poisoning" OR "RAG poisoning" OR "malicious skill")'
       - '"indirect prompt injection"'
+      - '(deepfake OR "AI-generated" OR "AI-assisted") (phishing OR fraud OR malware) (campaign OR stole)'
+      - '(compromised OR "credential exposure") ("AI agent" OR MCP OR LLM)'
+      - '("autonomous cyber" OR "AI-enabled") (attack OR intrusion OR fraud)'
 
   - id: hn_ai_security
     role: discovery
@@ -625,7 +631,7 @@ sources:
     source_type: news
     trust: 0.5
     filter_ai: true
-    max_results: 40
+    max_results: 48
     days_back: 21
     queries:
       - prompt injection
@@ -635,6 +641,12 @@ sources:
       - sandbox escape LLM
       - tool poisoning
       - malicious skill
+      - deepfake fraud
+      - AI phishing campaign
+      - autonomous cyber attack
+
+  # Прямого RSS у AIID, AIAAIC и OECD AI Incidents нет: AIID отдаёт снимок ~120 МБ,
+  # открытый API закрыт. Инциденты ищем запросами выше, а не отдельным коннектором.
 
   # --- AI-security research blogs (RSS проверен, filter_ai + materiality) ---
   - id: reco_blog

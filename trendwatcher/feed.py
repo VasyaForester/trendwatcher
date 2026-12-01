@@ -9,6 +9,7 @@ from sqlalchemy import select
 
 from .db import Document, utcnow
 from .enrichment.doc_type import is_top_source
+from .enrichment.tagger import monitor_lane
 from .ingestion.dedup import normalize_url, title_fingerprint
 from .relevance.classifier import LlmBudget, classify_document
 from .relevance.editorial import editorial_reject_reason, story_key
@@ -178,6 +179,11 @@ def build_feed(session, limit: int = 600) -> list[dict]:
         rel = rel_by_obj.get(id(d))
         if rel is not None:
             row.update(rel.to_feed_fields())
+        row["monitor_lane"] = monitor_lane(
+            f"{d.title or ''}\n{d.summary or ''}\n{(getattr(d, 'full_text', None) or '')[:4000]}",
+            d.tags,
+            d.source_type or "",
+        )
         event_key = (getattr(d, "event_key", None) or "").strip()
         row["event_key"] = event_key
         row["related_sources"] = related.get(event_key, [])

@@ -27,7 +27,14 @@ _TOPIC_RX = re.compile(
     r"persistent agent memory|spawn(s|ing)? (other )?agents|"
     r"production infrastructure|rewrite (its )?own tools|"
     r"agent-to-agent|delegated credentials|"
-    r"cyber (capability|evaluation)|vulnerability discovery",
+    r"cyber (capability|evaluation)|vulnerability discovery|"
+    r"compromised .{0,40}(ai|agent|llm|model|deployment|integration)|"
+    r"malicious (integration|skill|plugin|mcp)|"
+    r"credential exposure|"
+    r"abuse campaign|"
+    r"deepfake .{0,30}(fraud|scam|campaign|impersonat)|"
+    r"(ai|llm)[- ](assisted|generated|enabled) (phishing|malware|fraud)|"
+    r"wormgpt|fraudgpt|autonomous cyber",
     re.I,
 )
 
@@ -49,7 +56,25 @@ _CLASSES: list[tuple[str, re.Pattern[str]]] = [
         re.compile(
             r"security incident|incident disclosure|real-world incidents?|in the wild|exploited|"
             r"escaped containment|data breach|unauthorized access|"
-            r"hacked .{0,40}(during|while|in)",
+            r"hacked .{0,40}(during|while|in)|"
+            r"compromised .{0,50}(ai|agent|llm|model|deployment|integration)|"
+            r"(ai|agent|llm|model).{0,50}compromised|"
+            r"malicious (integration|mcp server|skill|plugin)|"
+            r"credential exposure.{0,40}(agent|llm|\bai\b|model)|"
+            r"abuse campaign.{0,40}(agent|\bai\b|llm)|"
+            r"confirmed (a |the )?(breach|incident)",
+            re.I,
+        ),
+    ),
+    (
+        "AI_ENABLED_ABUSE",
+        re.compile(
+            r"(deepfake|voice clon).{0,70}(fraud|scam|phish|impersonat|campaign|stole|stolen)|"
+            r"(phishing|fraud|malware|impersonat).{0,50}(deepfake|generative ai|\bllm\b)|"
+            r"(ai|llm)[- ](assisted|generated|enabled).{0,25}(phishing|malware|fraud).{0,40}"
+            r"(campaign|stole|stolen|victim|arrest)|"
+            r"wormgpt|fraudgpt|"
+            r"autonomous (ai )?(agent|cyber).{0,40}(attack|intrusion|operation)",
             re.I,
         ),
     ),
@@ -129,7 +154,7 @@ _EVIDENCE_RX = re.compile(
 )
 
 _PRIMARY_ORIGINS = re.compile(
-    r"openai|anthropic|hugging\s?face|nist|owasp|deepmind|microsoft|meta",
+    r"openai|anthropic|hugging\s?face|nist|owasp|deepmind|microsoft|meta|google|nvidia",
     re.I,
 )
 
@@ -175,7 +200,9 @@ def concreteness(text: str) -> tuple[float, tuple[str, ...]]:
         if _GENERIC_RX.search(text or ""):
             return 0.08, found
         return 0.2, found
-    score = 0.60 + 0.12 * (len(found) - 1)
+    # Инцидент и конкретная кампания проходят без PoC. Одна техника по-прежнему требует доказательства.
+    base = 0.66 if ("INCIDENT" in names or "AI_ENABLED_ABUSE" in names) else 0.60
+    score = base + 0.12 * (len(found) - 1)
     if _EVIDENCE_RX.search(text or ""):
         score += 0.10
     if _GENERIC_RX.search(text or "") and len(found) == 1 and "FRAMEWORK_UPDATE" not in found:

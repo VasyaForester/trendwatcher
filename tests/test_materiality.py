@@ -82,6 +82,22 @@ class TestMaterialityExamples(unittest.TestCase):
         self.assertTrue(assess(text, role="primary").accept)
         self.assertFalse(assess(text, role="discovery").accept)
 
+    def test_incident_without_poc_passes_discovery(self):
+        text = (
+            "The vendor confirmed that a campaign compromised enterprise AI-agent "
+            "integrations and exposed API credentials. No proof of concept was published."
+        )
+        verdict = assess(text, role="discovery")
+        self.assertIn("INCIDENT", verdict.classes)
+        self.assertTrue(verdict.accept)
+
+    def test_deepfake_campaign_is_separate_from_a_model_attack(self):
+        text = "Police said a deepfake fraud campaign impersonated the CFO and stole $12 million."
+        verdict = assess(text, role="discovery")
+        self.assertIn("AI_ENABLED_ABUSE", verdict.classes)
+        self.assertNotIn("INCIDENT", verdict.classes)
+        self.assertTrue(verdict.accept)
+
 
 if __name__ == "__main__":
     unittest.main()
