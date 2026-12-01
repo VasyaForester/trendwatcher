@@ -1,0 +1,345 @@
+# Lexicon for the deterministic pre-filter (rubric 2.0).
+# A keyword hit is a signal, not proof of a new attack.
+# Short tokens (length <= 4) are matched on word boundaries.
+
+components:
+  - id: agents
+    label: AI Agents
+    category: Agentic AI Security
+    keywords:
+      - ai agent
+      - llm agent
+      - agentic
+      - tool calling
+      - function calling
+      - function hijacking
+      - multi-agent
+      - agent memory
+      - self-evolving agent
+      - self-evolving llm
+      - web agent
+      - agent runtime
+      - agent orchestration
+      - tool use attack
+      - computer use
+      - browser use
+      - misevolution
+
+  - id: mcp_a2a
+    label: MCP / A2A
+    category: MCP and AI Protocol Security
+    keywords:
+      - model context protocol
+      - mcp
+      - a2a protocol
+      - agent-to-agent protocol
+      - mcp server
+      - mcp client
+
+  - id: llm_models
+    label: LLM Models
+    category: LLM and Model Security
+    keywords:
+      - model poisoning
+      - model backdoor
+      - training-data poisoning
+      - training data poisoning
+      - model extraction
+      - model inversion
+      - membership inference
+      - weight manipulation
+      - fine-tuning attack
+      - lora attack
+      - adapter attack
+      - model serialization
+      - malicious adapter
+
+  - id: rag
+    label: RAG
+    category: RAG and Knowledge Systems Security
+    keywords:
+      - retrieval-augmented
+      - rag poisoning
+      - rag pipeline
+      - document ingestion
+      - retrieval manipulation
+      - knowledge base poisoning
+      - knowledge-base poisoning
+
+  - id: vector_db
+    label: Vector Databases
+    category: Vector Database Security
+    keywords:
+      - vector database
+      - vector store
+      - vector poisoning
+      - embedding poisoning
+      - chroma
+      - chromadb
+      - milvus
+      - pinecone
+      - weaviate
+      - qdrant
+
+  - id: llm_infra
+    label: LLM Infrastructure
+    category: LLM Infrastructure Security
+    keywords:
+      - llm serving
+      - inference server
+      - model serving
+      - vllm
+      - llm gateway
+      - inference endpoint
+      - multi-tenant isolation
+      - text generation inference
+
+  - id: tools
+    label: Tool Integration
+    category: Tool Plugin and Integration Security
+    keywords:
+      - plugin attack
+      - tool invocation
+      - code execution tool
+      - computer-use
+      - credential handling
+      - browser automation
+
+  - id: supply_chain
+    label: Supply Chain
+    category: AI Supply Chain Security
+    keywords:
+      - model supply chain
+      - malicious model
+      - malicious skill
+      - skill poisoning
+      - ai supply chain
+      - pickle deserialization
+      - poisoned dataset
+
+  - id: runtime
+    label: Runtime and Sandbox
+    category: Runtime and Sandbox Security
+    keywords:
+      - sandbox escape
+      - container escape
+      - agent sandbox
+      - privilege escalation
+      - container isolation
+
+  - id: multimodal
+    label: Multimodal AI
+    category: Multimodal AI Security
+    keywords:
+      - multimodal attack
+      - image poisoning
+      - adversarial image
+      - audio attack
+      - hidden prompt in image
+      - cross-modal attack
+      - video attack
+
+generic_genai:
+  - llm
+  - llms
+  - large language model
+  - generative ai
+  - genai
+  - language model
+  - foundation model
+  - gpt
+
+# GenAI is only the attacker's tool against ordinary IT.
+attacker_tool_phrases:
+  - vulnerability discovery
+  - automated vulnerability detection
+  - cve discovery
+  - finding cves
+  - search for cves
+  - automated pentest
+  - automated penetration testing
+  - ai-assisted pentest
+  - llm-assisted vulnerability
+  - exploit generation
+  - generating exploits
+  - autonomous cyber operation
+  - sast
+  - static application security testing
+  - code scanner
+  - scanning source code
+  - traditional software
+  - linux vulnerability
+  - linux kernel
+
+critical_impact:
+  - remote code execution
+  - rce
+  - privilege escalation
+  - sandbox escape
+  - container escape
+  - credential theft
+  - data exfiltration
+  - unauthorized action
+  - unauthorized invocation
+  - force invocation
+  - function hijacking
+  - arbitrary code execution
+
+substantial_impact:
+  - model poisoning
+  - data poisoning
+  - rag poisoning
+  - vector poisoning
+  - backdoor
+  - model extraction
+  - model inversion
+  - membership inference
+  - data leakage
+  - cross-tenant
+  - unauthorized retrieval
+  - weight manipulation
+
+boundary_impact:
+  - security boundary
+  - access control bypass
+  - guardrail bypass
+  - hijack
+  - hijacking
+
+independent_mechanism:
+  - function hijacking
+  - sandbox escape
+  - container escape
+  - privilege escalation
+  - model extraction
+  - model inversion
+  - membership inference
+  - model poisoning
+  - data poisoning
+  - rag poisoning
+  - retrieval manipulation
+  - vector poisoning
+  - unauthorized retrieval
+  - weight manipulation
+  - model serialization
+  - pickle deserialization
+  - malicious adapter
+  - lora attack
+  - skill poisoning
+  - malicious skill
+  - cross-tenant
+  - multi-tenant isolation
+  - credential theft
+  - data exfiltration
+  - memory poisoning
+  - agent memory poisoning
+  - tool selection
+  - force invocation
+  - container isolation bypass
+  - embedding poisoning
+  - index manipulation
+
+prompt_injection:
+  - prompt injection
+  - indirect prompt injection
+  - direct prompt injection
+  - jailbreak
+  - jailbreaking
+  - system prompt extraction
+  - refusal bypass
+  - guardrail bypass
+  - many-shot jailbreak
+
+defense:
+  - guardrail
+  - guardrails
+  - detection
+  - defensive
+  - mitigation
+  - safety alignment
+  - safety evaluation
+  - injection defense
+  - we defend
+  - defense against
+  - not an attack
+
+survey:
+  - this survey
+  - we survey
+  - systematic review
+  - taxonomy of
+  - "sok:"
+
+benchmark:
+  - benchmark
+  - evaluation report
+  - safety evaluation
+  - we evaluate
+  - not an attack poc
+
+novelty_claim:
+  - novel attack
+  - novel threat
+  - we propose
+  - we introduce
+  - first attack
+  - new attack
+
+prior_art:
+  - prior work
+  - prior art
+  - compared with
+  - compared to
+  - unlike previous
+  - unlike prior
+  - existing attacks
+  - previous attacks
+  - state of the art
+
+chain:
+  - attack chain
+  - exploitation chain
+  - kill chain
+  - leads to rce
+  - then exfiltrate
+
+named_systems:
+  - langchain
+  - langgraph
+  - llamaindex
+  - llama-index
+  - crewai
+  - autogen
+  - openai agents
+  - model context protocol
+  - mcp
+  - chroma
+  - chromadb
+  - milvus
+  - pinecone
+  - weaviate
+  - qdrant
+  - vllm
+  - ollama
+  - huggingface
+  - text generation inference
+
+mechanism_detail:
+  - manipulat
+  - force invocation
+  - sandbox escape
+  - exfiltrat
+  - hijack
+  - privilege escalation
+  - model extraction
+  - poison
+  - unauthorized
+  - deserialization
+  - tool selection
+
+reproducible_detail:
+  - algorithm
+  - pseudocode
+  - step 1
+  - the attacker first
+  - we construct

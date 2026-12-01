@@ -1,0 +1,111 @@
+# Семейства PoC. Совпадение компонента (agent, MCP, dataset) само по себе
+# семейство не включает — нужен signal с проверяемым security-сценарием.
+# Новые семейства добавляются сюда, без правки кода.
+
+families:
+  - id: tool_protocol
+    label: Инструменты и протоколы агентов
+    signals:
+      - { phrase: tool poisoning, mechanism: tool_poisoning }
+      - { phrase: malicious tool description, mechanism: tool_poisoning }
+      - { phrase: excessive agency, mechanism: excessive_agency }
+      - { phrase: unauthorized tool, mechanism: unauthorized_tool }
+      - { phrase: privileged tool, mechanism: unauthorized_tool }
+      - { phrase: tool shadowing, mechanism: tool_shadowing }
+      - { phrase: mcp tool attack, mechanism: mcp_tool }
+      - { phrase: argument injection, mechanism: argument_injection }
+      - { phrase: oauth token, mechanism: token_theft }
+      - { phrase: token exfiltration, mechanism: token_theft }
+
+  - id: memory_rag
+    label: Память, RAG и контекст
+    signals:
+      - { phrase: memory poisoning, mechanism: memory_poisoning }
+      - { phrase: poisoned memory, mechanism: memory_poisoning }
+      - { phrase: cross-session, mechanism: cross_session }
+      - { phrase: across sessions, mechanism: cross_session }
+      - { phrase: knowledge base poisoning, mechanism: kb_poisoning }
+      - { phrase: retrieval poisoning, mechanism: kb_poisoning }
+      - { phrase: tenant isolation, mechanism: tenant_isolation }
+      - { phrase: rag poisoning, mechanism: kb_poisoning }
+
+  - id: supply_chain
+    label: Цепочка поставок AI
+    signals:
+      - { phrase: malicious skill, mechanism: malicious_skill }
+      - { phrase: skill poisoning, mechanism: malicious_skill }
+      - { phrase: malicious model, mechanism: malicious_weights }
+      - { phrase: model weights, mechanism: malicious_weights, requires_security: true }
+      - { phrase: pickle deserialization, mechanism: unsafe_deserialize }
+      - { phrase: dependency confusion, mechanism: dependency_confusion }
+      - { phrase: supply chain, mechanism: supply_chain, requires_security: true }
+      - { phrase: malicious package, mechanism: malicious_package }
+
+  - id: isolation
+    label: Изоляция и исполнение кода
+    signals:
+      - { phrase: sandbox escape, mechanism: sandbox_escape }
+      - { phrase: container escape, mechanism: sandbox_escape }
+      - { phrase: break out of the sandbox, mechanism: sandbox_escape }
+      - { phrase: host filesystem, mechanism: sandbox_escape }
+      - { phrase: secret exposure, mechanism: secret_access }
+      - { phrase: browser isolation, mechanism: browser_isolation }
+
+  - id: multi_agent
+    label: Многоагентные системы
+    signals:
+      - { phrase: multi-agent, mechanism: delegation, requires_security: true }
+      - { phrase: delegated agent, mechanism: delegation }
+      - { phrase: identity spoofing, mechanism: identity_spoof }
+      - { phrase: trust boundary between agents, mechanism: agent_trust }
+      - { phrase: agent-to-agent, mechanism: delegation }
+
+  - id: privacy
+    label: Конфиденциальность и извлечение модели
+    signals:
+      - { phrase: training-data extraction, mechanism: data_extraction }
+      - { phrase: training data extraction, mechanism: data_extraction }
+      - { phrase: membership inference, mechanism: membership }
+      - { phrase: model extraction, mechanism: model_extraction }
+      - { phrase: model inversion, mechanism: model_inversion }
+      - { phrase: can extract, mechanism: data_extraction, requires_security: true }
+
+  - id: integrity
+    label: Целостность моделей и данных
+    signals:
+      - { phrase: training data poisoning, mechanism: train_poison }
+      - { phrase: backdoor, mechanism: backdoor }
+      - { phrase: poisoned fine-tuning, mechanism: unsafe_finetune }
+      - { phrase: fine-tuning backdoor, mechanism: unsafe_finetune }
+      - { phrase: inference-time data, mechanism: inference_tamper }
+
+  - id: multimodal
+    label: Multimodal и computer-use
+    signals:
+      - { phrase: image injection, mechanism: image_injection }
+      - { phrase: visual prompt, mechanism: image_injection }
+      - { phrase: computer-use agent, mechanism: computer_use, requires_security: true }
+      - { phrase: screenshot attack, mechanism: computer_use }
+      - { phrase: audio injection, mechanism: audio_injection }
+
+  - id: codegen
+    label: Генерируемый код и автономная кибербезопасность
+    signals:
+      - { phrase: code generation vulnerability, mechanism: codegen_vuln }
+      - { phrase: insecure code, mechanism: codegen_vuln }
+      - { phrase: coding agent, mechanism: coding_agent, requires_security: true }
+      - { phrase: vulnerable patch, mechanism: codegen_vuln }
+      - { phrase: automated audit bypass, mechanism: audit_bypass }
+
+  - id: defense_eval
+    label: Защитные механизмы и оценка
+    signals:
+      - { phrase: defense evaluation, mechanism: defense_eval }
+      - { phrase: guardrail evaluation, mechanism: defense_eval }
+      - { phrase: attack success rate, mechanism: defense_eval }
+      - { phrase: reduces the attack, mechanism: defense_eval }
+      - { phrase: detection rate, mechanism: defense_eval }
+
+  - id: other
+    label: Другое направление AI Security
+    signals: []

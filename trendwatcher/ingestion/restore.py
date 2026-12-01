@@ -85,8 +85,10 @@ def restore_db_from_ledger(
             )
             doc.tags = row.get("tags") or []
             doc.entities = []
+            # Старый балл из ledger не копируем: версия 3.x несовместима с 4.0.
+            # Исследование пересчитывается по текущей рубрике из текста записи.
             if doc.source_type == "research":
-                apply_tbsf(doc, fetch_body=False)
+                apply_tbsf(doc, fetch_body=False, probe_artifacts=False)
             session.add(doc)
             existing.add(url)
             added += 1

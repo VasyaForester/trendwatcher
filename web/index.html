@@ -23,8 +23,6 @@
   .stat { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 10px 18px; text-align: center; }
   .stat .num { font-size: 22px; font-weight: 700; color: var(--accent); }
   .stat .lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
-  .grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 18px; margin-bottom: 18px; }
-  @media (max-width: 980px) { .grid { grid-template-columns: 1fr; } }
   .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
   .panel h2 { font-size: 15px; margin-bottom: 14px; color: var(--text); display: flex; justify-content: space-between; align-items: center; }
   .panel h2 .hint { font-size: 11px; color: var(--muted); font-weight: 400; }
@@ -33,6 +31,15 @@
   .event a { color: var(--text); text-decoration: none; font-size: 13.5px; font-weight: 600; }
   .event a:hover { color: var(--accent); }
   .event .meta { margin-top: 5px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; font-size: 11px; color: var(--muted); }
+  .tbsf-note { margin-top: 6px; font-size: 12.5px; line-height: 1.45; color: var(--text); }
+  .tbsf-sub { margin: 14px 0 4px; font-size: 13px; color: var(--muted); }
+  .poc-ready { color: var(--green); }
+  .poc-candidate { color: var(--yellow); }
+  .poc-exploratory { color: var(--accent2); }
+  .poc-not_poc, .poc-unknown, .poc-absent { color: var(--muted); }
+  .tbsf-card details { margin-top: 6px; }
+  .tbsf-card summary { cursor: pointer; color: var(--muted); font-size: 11px; }
+  .tbsf-break { margin-top: 6px; font-size: 11.5px; color: var(--muted); line-height: 1.5; }
   .chip { background: var(--panel2); border: 1px solid var(--border); border-radius: 20px; padding: 2px 9px; font-size: 10.5px; }
   .chip.tag { color: var(--accent); cursor: pointer; }
   .chip.tag:hover { border-color: var(--accent); }
@@ -142,13 +149,24 @@
     <div class="stats" id="stats"></div>
   </header>
 
-  <div class="grid">
-    <div class="panel" style="grid-column: 1 / -1">
-      <h2>Топ событий <span class="hint">инциденты, уязвимости, фреймворки · не только arXiv</span></h2>
-      <div id="topEvents"><div class="empty">Загрузка…</div></div>
-      <h2 style="margin-top:18px">TBSF <span class="hint">отдельный рейтинг исследовательских статей arXiv</span></h2>
-      <div id="tbsfTop"><div class="empty">Загрузка…</div></div>
+  <div class="panel" style="margin-bottom:18px">
+    <h2>Лента <span class="hint">security-события · breakthrough-поверхности · TOP · ≤25% CVE</span></h2>
+    <div class="controls">
+      <select id="tagFilter"><option value="">Все теги</option></select>
+      <select id="typeFilter">
+        <option value="">Все типы</option>
+        <option value="top">TOP</option>
+        <option value="incident">Инциденты</option>
+        <option value="vulnerability">Уязвимости</option>
+        <option value="regulation">Регуляторика</option>
+        <option value="framework">Фреймворки</option>
+        <option value="tool_release">Инструменты</option>
+        <option value="news">Новости</option>
+        <option value="breakthrough">Breakthrough</option>
+      </select>
+      <input type="text" id="searchBox" placeholder="Поиск по заголовку и тексту…">
     </div>
+    <div id="feed"><div class="empty">Загрузка…</div></div>
   </div>
 
   <div class="signals-grid">
@@ -205,24 +223,9 @@
     </div>
   </div>
 
-  <div class="panel">
-      <h2>Лента <span class="hint">security-события · breakthrough-поверхности · TOP · ≤25% CVE</span></h2>
-    <div class="controls">
-      <select id="tagFilter"><option value="">Все теги</option></select>
-      <select id="typeFilter">
-        <option value="">Все типы</option>
-        <option value="top">TOP</option>
-        <option value="incident">Инциденты</option>
-        <option value="vulnerability">Уязвимости</option>
-        <option value="regulation">Регуляторика</option>
-        <option value="framework">Фреймворки</option>
-        <option value="tool_release">Инструменты</option>
-        <option value="news">Новости</option>
-        <option value="breakthrough">Breakthrough</option>
-      </select>
-      <input type="text" id="searchBox" placeholder="Поиск по заголовку и тексту…">
-    </div>
-    <div id="feed"><div class="empty">Загрузка…</div></div>
+  <div class="panel" style="margin-bottom:18px">
+    <h2>TBSF <span class="hint">10 статей arXiv по рейтингу · не старше 7 дней</span></h2>
+    <div id="tbsfTop"><div class="empty">Загрузка…</div></div>
   </div>
 
   <div class="panel trend-brief">
@@ -428,13 +431,102 @@ function eventCard(e) {
     </div>`;
 }
 
-function renderTopEvents() {
-  const events = (DATA.top_events || []).slice(0, 12);
-  const el = document.getElementById("topEvents");
-  el.innerHTML = events.length ? events.map(eventCard).join("") : '<div class="empty">Нет данных</div>';
-  const papers = (DATA.tbsf_top || []).slice(0, 8);
+const TBSF_REFRESH_MS = 30 * 60 * 1000;
+
+function parseUtc(iso) {
+  if (!iso) return NaN;
+  const s = String(iso);
+  return Date.parse(/[zZ]|[+-]\d{2}:?\d{2}$/.test(s) ? s : s + "Z");
+}
+
+const POC_STATUS = {
+  ready: "можно проверять",
+  candidate: "почти готово",
+  exploratory: "нужна доработка",
+  not_poc: "не PoC",
+  unknown: "мало данных",
+  PRIORITY_A: "приоритет A",
+  PRIORITY_B: "приоритет B",
+  RESERVE: "резерв",
+  BACKGROUND_ONLY: "справочно",
+  OUT_OF_SCOPE: "вне области",
+  INSUFFICIENT_EVIDENCE: "мало данных",
+};
+const FEED_LIMIT = 15;
+const ARTIFACT_STATUS = {
+  verified: "репозиторий проверен",
+  found: "репозиторий найден, запуск не проверялся",
+  failed: "репозиторий недоступен",
+  unavailable: "проверка недоступна",
+  unknown: "репозиторий не проверен",
+  absent: "репозиторий не указан",
+};
+
+function freshPapers(list, days) {
+  const cutoff = Date.now() - days * 24 * 60 * 60 * 1000;
+  return (list || []).filter(p => {
+    const t = parseUtc(p.published_at);
+    return Number.isFinite(t) && t >= cutoff;
+  });
+}
+
+function tbsfCard(e) {
+  const status = e.priority_category || e.poc_status || "unknown";
+  const families = (e.poc_family_labels && e.poc_family_labels.length)
+    ? e.poc_family_labels
+    : (e.poc_families || []);
+  const family = families.length ? families.join(", ") : (e.tbsf_vector || "");
+  const mechanism = e.poc_hypothesis && e.poc_hypothesis !== "unknown"
+    ? e.poc_hypothesis
+    : "";
+  const breakdown = e.poc_score_breakdown || {};
+  const bits = ["novelty", "poc", "relevance", "freshness"]
+    .filter(k => breakdown[k] != null)
+    .map(k => `${k} ${breakdown[k]}`)
+    .join(" · ") || Object.entries(breakdown).map(([k, v]) => `${k} ${v}`).join(" · ");
+  const discovery = e.new_attack_discovery ? " · новый механизм" : "";
+  return `
+    <div class="event tbsf-card">
+      <a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.title)}</a>
+      <div class="meta">
+        ${scoreBadge(e)}
+        <span>${POC_STATUS[status] || esc(status)}</span>
+        ${family ? `<span>· ${esc(family)}</span>` : ""}
+        <span>· ${esc(ARTIFACT_STATUS[e.artifact_status] || e.artifact_status || "артефакт unknown")}</span>
+        ${discovery ? `<span>${esc(discovery)}</span>` : ""}
+        <span>· ${fmtDate(e.published_at)}</span>
+      </div>
+      ${mechanism ? `<div class="tbsf-note">${esc(mechanism)}</div>` : ""}
+      <details>
+        <summary>Из чего сложился балл</summary>
+        <div class="tbsf-break">${esc(bits || "разбивка недоступна")}</div>
+      </details>
+    </div>`;
+}
+
+function renderTbsf() {
+  const days = Number(DATA.tbsf_window_days) || 7;
   const tbsf = document.getElementById("tbsfTop");
-  if (tbsf) tbsf.innerHTML = papers.length ? papers.map(eventCard).join("") : '<div class="empty">Нет данных</div>';
+  const papers = freshPapers(DATA.tbsf_top, days)
+    .sort((a, b) => (b.score || 0) - (a.score || 0))
+    .slice(0, 10);
+  if (tbsf) {
+    tbsf.innerHTML = papers.length
+      ? papers.map(tbsfCard).join("")
+      : `<div class="empty">Нет статей arXiv за последние ${days} дней</div>`;
+  }
+}
+
+async function refreshTbsf() {
+  try {
+    const next = await (await fetch(DATA_URL || "data.json", { cache: "no-store" })).json();
+    if (!next || !Array.isArray(next.tbsf_top)) return;
+    DATA.tbsf_top = next.tbsf_top;
+    if (next.tbsf_window_days != null) DATA.tbsf_window_days = next.tbsf_window_days;
+    renderTbsf();
+  } catch {
+    renderTbsf();
+  }
 }
 
 function signalRowHtml(s) {
@@ -632,7 +724,7 @@ function renderFeed() {
     (!type || d.doc_type === type || (type === "breakthrough" && d.relevance_class === "breakthrough")) &&
     (!q || (d.title + " " + d.summary).toLowerCase().includes(q))
   );
-  const shown = items.slice(0, 60);
+  const shown = items.slice(0, FEED_LIMIT);
   const el = document.getElementById("feed");
   if (!shown.length) { el.innerHTML = '<div class="empty">Ничего не найдено</div>'; return; }
   el.innerHTML = shown.map(d => `
@@ -707,7 +799,11 @@ document.addEventListener("click", (e) => {
     : "";
   document.querySelector("footer").textContent =
     `TrendWatcher v0.1 — снапшот данных от ${gen}. Обновление: python run.py ingest && python run.py export`;
-  renderStats(); renderTopEvents(); initSignalSort(); renderSignals(); renderTrendCandidates(); renderChart(); populateTagFilter(); renderFeed(); renderTrendBrief();
+  renderStats(); renderTbsf(); initSignalSort(); renderSignals(); renderTrendCandidates(); renderChart(); populateTagFilter(); renderFeed(); renderTrendBrief();
+  setInterval(refreshTbsf, TBSF_REFRESH_MS);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") refreshTbsf();
+  });
 })();
 </script>
 </body>

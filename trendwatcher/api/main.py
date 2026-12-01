@@ -5,7 +5,7 @@ from fastapi.staticfiles import StaticFiles
 from sqlalchemy import func, select
 
 from ..analytics.constants import SIGNAL_WINDOW_WEEKS
-from ..analytics.scoring import top_events
+from ..analytics.scoring import TBSF_TOP_DAYS, top_events
 from ..analytics.signals import classify_signals
 from ..analytics.timeseries import weekly_tag_counts
 from ..config import PROJECT_ROOT
@@ -50,7 +50,7 @@ def stats():
 
 
 @app.get("/api/top-events")
-def api_top_events(days: int = Query(30, ge=1, le=120), limit: int = Query(15, ge=1, le=50)):
+def api_top_events(days: int = Query(TBSF_TOP_DAYS, ge=1, le=120), limit: int = Query(10, ge=1, le=50)):
     with get_session() as s:
         return top_events(s, days=days, limit=limit)
 

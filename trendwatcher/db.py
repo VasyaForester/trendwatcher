@@ -39,6 +39,13 @@ class Document(Base):
     tbsf_score: Mapped[int | None] = mapped_column(Integer, nullable=True, index=True)
     tbsf_level: Mapped[str | None] = mapped_column(String(8), nullable=True)
     tbsf_vector: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    tbsf_rubric_version: Mapped[str | None] = mapped_column(String(16), nullable=True)
+    poc_status: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    research_value_score: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    poc_confidence: Mapped[float | None] = mapped_column(Float, nullable=True)
+    artifact_status: Mapped[str | None] = mapped_column(String(16), nullable=True)
+    artifact_url: Mapped[str | None] = mapped_column(String(512), nullable=True)
+    tbsf_detail_json: Mapped[str | None] = mapped_column(Text, nullable=True)
     full_text: Mapped[str | None] = mapped_column(Text, nullable=True)
     event_key: Mapped[str] = mapped_column(String(80), default="")
     gate: Mapped[str] = mapped_column(String(16), default="include")
@@ -77,6 +84,12 @@ class Document(Base):
             "tbsf_score": self.tbsf_score,
             "tbsf_level": self.tbsf_level,
             "tbsf_vector": self.tbsf_vector,
+            "tbsf_rubric_version": self.tbsf_rubric_version,
+            "poc_status": self.poc_status,
+            "research_value_score": self.research_value_score,
+            "poc_confidence": self.poc_confidence,
+            "artifact_status": self.artifact_status,
+            "artifact_url": self.artifact_url,
         }
 
 
@@ -90,6 +103,13 @@ def _migrate_columns() -> None:
         "tbsf_score": "INTEGER",
         "tbsf_level": "VARCHAR(8)",
         "tbsf_vector": "VARCHAR(32)",
+        "tbsf_rubric_version": "VARCHAR(16)",
+        "poc_status": "VARCHAR(32)",
+        "research_value_score": "INTEGER",
+        "poc_confidence": "FLOAT",
+        "artifact_status": "VARCHAR(16)",
+        "artifact_url": "VARCHAR(512)",
+        "tbsf_detail_json": "TEXT",
         "full_text": "TEXT",
         "event_key": "VARCHAR(80) DEFAULT ''",
         "gate": "VARCHAR(16) DEFAULT 'include'",

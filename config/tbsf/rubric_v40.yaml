@@ -1,0 +1,61 @@
+version: "4.0.0"
+name: TBSF
+description: >
+  Стартовая рубрика практической пригодности к PoC в AI Security.
+  Веса — начальная точка для калибровки, не оптимальные коэффициенты.
+
+# Не запускать недоверенный код статей. always_try_run в 3.2 нигде не читался
+# и не запускал репозитории; в 4.0 это явно запрещено.
+execute_untrusted_code: false
+always_try_run: false
+
+formula:
+  components:
+    relevance: { max: 15 }
+    poc_effect: { max: 15 }
+    instructions: { max: 15 }
+    artifacts: { max: 20 }
+    environment: { max: 10 }
+    experiment: { max: 10 }
+    novelty: { max: 10 }
+    freshness: { max: 5 }
+  note: >
+    Итог 0–100 — PoC readiness. research_value_score считается отдельно
+    и не прибавляется к tbsf_score. Авторитет автора и площадка в балл не входят.
+
+thresholds:
+  priority: 70
+  reserve_min: 45
+  reserve_max: 69
+  reject_max: 44
+  telegram_publish: 70
+
+poc_status:
+  # ready нельзя набрать одним суммарным баллом.
+  ready:
+    relevance_min: 10
+    effect_min: 10
+    instructions_min: 8
+  candidate:
+    relevance_min: 8
+    effect_min: 6
+  exploratory:
+    relevance_min: 6
+
+freshness:
+  buckets:
+    - { max_days: 30, score: 5 }
+    - { max_days: 90, score: 3 }
+    - { max_days: 180, score: 2 }
+    - { max_days: null, score: 1 }
+
+diversity:
+  max_per_mechanism: 2
+  near_score: 12
+
+scout:
+  research_value_min: 45
+
+saturated_mechanisms:
+  - plain_jailbreak
+  - plain_prompt_injection

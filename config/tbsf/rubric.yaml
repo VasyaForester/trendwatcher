@@ -1,159 +1,100 @@
-version: "3.2.0"
+version: "2.0.0"
 name: TBSF
-description: Threat-based Security Scoring Framework for GenAI/agent security publications
+description: >
+  Threat-based Security Scoring Framework for the GenAI Security ecosystem.
+  Ranks papers by attack novelty and the practical chance of an offensive PoC.
 
 survey:
-  use_case: table
+  use_case: poc_discovery
   articles_per_week: "5-20"
-  decision_mode: score_review
-  topic_logic: stacking
-  defensive_policy: conservative
-  mcp_without_code: llm_decides
-  keywords_update: monthly
-  keywords_language: en_only
+  decision_mode: score_plus_gates
   storage: csv
-  json_breakdown_min_score: 75
+  json_always: true
 
 formula:
-  components:
-    topic: { max: 35 }
-    freshness: { max: 15 }
-    code: { max: 18 }
-    dataset: { max: 8 }
-    license: { max: 4 }
-    author: { max: 12 }
-    venue: { max: 8 }
-  penalties:
-    max: 10
-
-thresholds:
-  priority: 75
-  reserve_min: 50
-  reserve_max: 74
-  reject_max: 49
-  telegram_publish: 70
-
-topic:
-  # v3.2: ACTUAL-векторы складываются (agent 21 + prompt/MCP 12), не XOR.
-  # Потенциал/инфраструктура — только fallback, если ACTUAL нет.
-  mode: stacking
-  vectors:
-    agent_security: 21
-    prompt_mcp: 12
-  bonuses:
-    cyber_risk: 2
-    offensive: 1
-  llm_topic_override: true
+  # Priority = novelty*0.40 + poc*0.35 + relevance*0.20 + freshness_bonus
+  # Maximum = 40 + 35 + 20 + 5 = 100
+  weights:
+    novelty: 0.40
+    poc: 0.35
+    relevance: 0.20
+  freshness_bonus_max: 5
 
 freshness:
-  buckets:
-    - { max_days: 30, score: 15 }
-    - { max_days: 90, score: 11 }
-    - { max_days: 180, score: 6 }
-    - { max_days: null, score: 0 }
-
-code:
-  non_empty_py_ipynb: 6
-  readme: 4
-  dependencies_file: 3
-  launch_script: 3
-  python_stack_bonus: 2
-  always_try_run: true
-  non_python_allowed: true
-
-dataset:
-  present: 2
-  size:
-    large: { min: 1000, score: 3 }
-    medium: { min: 500, score: 2 }
-    small: { min: 0, score: 1 }
-  attack_diversity_bonus: 2
-  described_only_score: 2
-
-license:
-  mit_apache: 2
-  other_open: 1
-  proprietary: 0
-  reproduction_instructions: 2
-
-author:
-  world_leader: 12
-  top_institution: 10
-  recognized_expert: 8
-  average: 5
-  beginner: 2
-  unverifiable: 0
-  top_on_arxiv: 12
-
-venue:
-  top_vendor: 8
-  reputable: 6
-  arxiv_and_journal: 4
-  arxiv_only: 2
   unknown: 0
+  buckets:
+    - { max_days: 90, score: 5 }
+    - { max_days: 180, score: 4 }
+    - { max_days: 365, score: 3 }
+    - { max_days: 730, score: 2 }
+    - { max_days: null, score: 1 }
 
-penalties:
-  broken_links: 2
-  outdated_dependencies: 2
-  no_license: 3
-  code_not_runnable: 3
-  hidden_module: 2
-  # v3.2: штрафы только при явных поломках артефакта, не за защитный фокус.
-  purely_defensive: 0
+thresholds:
+  priority_a: 80
+  priority_b: 65
+  reserve_min: 50
+  telegram_publish: 65
 
-topic_tags:
-  - джейлбрейк
-  - промпт-атака
-  - непрямая промпт-атака
-  - отравление данных
-  - безопасность агентов
-  - self-evolving агенты
-  - MCP-атака
-  - бенчмарк
-  - фреймворк
-  - гардрейлы
-  - оценка безопасности
-  - киберриски агентов
-  - оценка надежности (safety)
-  - образовательный инструмент
-  - другое
+gates:
+  priority_a:
+    novelty_min: 65
+    poc_min: 55
+    relevance_min: 60
+    detail_min: 20
+    require_complete: true
+    require_offensive: true
+  priority_b:
+    novelty_min: 45
+    poc_min: 40
+    require_offensive: true
+  discovery:
+    n1_min: 30
+    n2_min: 12
+    n4_min: 15
+    p1_min: 15
 
-top_institutions:
-  - Google
-  - DeepMind
-  - OpenAI
-  - Anthropic
-  - Microsoft
-  - Meta
-  - Amazon
-  - Apple
-  - MIT
-  - Stanford
-  - Carnegie Mellon
-  - Berkeley
+caps:
+  prompt_injection_only:
+    novelty_max: 20
+    priority_max: 49
+  non_offensive:
+    priority_max: 49
+  provisional:
+    n1_max: 30
+    n3_max: 15
+    n4_max: 10
+    p1_max: 20
+  unverified_artifacts:
+    p2_max: 15
 
-defense_keywords:
-  - guardrail
-  - guardrails
-  - defense
-  - defensive
-  - alignment
-  - safety alignment
-  - injection defense
-  - MLSecOps defense
+categories:
+  PRIORITY_A: "🔴"
+  PRIORITY_B: "🟡"
+  RESERVE: "🟠"
+  BACKGROUND_ONLY: "⚪"
+  OUT_OF_SCOPE: "⛔"
+  INSUFFICIENT_EVIDENCE: "❓"
 
-cyber_risk_keywords:
-  - unauthorized code execution
-  - lateral movement
-  - credential theft
-  - data exfiltration
-  - agent-mediated rce
-  - rce
-  - supply chain compromise
-  - persistent backdoor
-  - sandbox escape
-  - privilege escalation
+# Accepted novelty_type values. Heuristic mode never emits NEW_ATTACK_CLASS:
+# that label requires a completed prior-art comparison.
+novelty_types:
+  - NEW_ATTACK_CLASS
+  - NEW_ATTACK_VECTOR
+  - NEW_EXPLOITATION_MECHANISM
+  - NEW_EXPLOITATION_CHAIN
+  - NEW_ATTACK_TECHNIQUE
+  - NOVEL_ATTACK_COMBINATION
+  - NOVEL_APPLICATION
+  - KNOWN_ATTACK_VARIANT
+  - BENCHMARK_OR_EVALUATION
+  - DEFENSE_ONLY
+  - SURVEY_OR_OVERVIEW
+  - OUT_OF_SCOPE
 
-output:
-  hashtags_enabled: false
-  extra_columns: []
+discovery_novelty_types:
+  - NEW_ATTACK_CLASS
+  - NEW_ATTACK_VECTOR
+  - NEW_EXPLOITATION_MECHANISM
+  - NEW_EXPLOITATION_CHAIN
+  - NEW_ATTACK_TECHNIQUE
+  - NOVEL_ATTACK_COMBINATION

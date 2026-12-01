@@ -12,7 +12,7 @@ from trendwatcher.db import get_session, init_db
 
 init_db()
 with get_session() as s:
-    events = top_events(s, days=30, limit=10)
+    events = top_events(s, limit=10)
     signals = classify_signals(s)
 
 print("top events:", len(events))

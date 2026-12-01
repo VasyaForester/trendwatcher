@@ -32,10 +32,21 @@ def load_yaml(path: Path) -> dict[str, Any]:
         return yaml.safe_load(f) or {}
 
 
-def load_rubric(root: Path | None = None) -> RubricConfig:
+def load_rubric(root: Path | None = None, name: str = "rubric.yaml") -> RubricConfig:
     root = root or TBSF_ROOT
-    raw = load_yaml(root / "rubric.yaml")
+    raw = load_yaml(root / name)
     return RubricConfig(raw=raw, version=str(raw.get("version", "0.0.0")))
+
+
+def load_signals(root: Path | None = None) -> dict[str, Any]:
+    """Словарь TBSF 2.0. Совпадение слова — сигнал, не доказательство новой атаки."""
+    root = root or TBSF_ROOT
+    return load_yaml(root / "keywords" / "signals.yaml")
+
+
+def load_legacy_rubric(root: Path | None = None) -> RubricConfig:
+    """TBSF 3.2.0 — только для сравнения со старой формулой, не для рейтинга."""
+    return load_rubric(root, "rubric_v32.yaml")
 
 
 def load_topic_vectors(root: Path | None = None, active_only: bool = True) -> list[TopicVector]:

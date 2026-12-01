@@ -200,6 +200,9 @@ def append_document_ledger(session) -> int:
                 "severity": doc.severity,
                 "event_key": getattr(doc, "event_key", "") or "",
                 "gate": getattr(doc, "gate", "") or "include",
+                "tbsf_rubric_version": getattr(doc, "tbsf_rubric_version", None),
+                "tbsf_score": doc.tbsf_score,
+                "poc_status": getattr(doc, "poc_status", None),
             }
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
             known_urls.add(doc.url)

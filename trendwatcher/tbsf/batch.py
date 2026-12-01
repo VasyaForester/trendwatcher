@@ -1,5 +1,7 @@
 """Пакетная TBSF-оценка research-документов в БД."""
 
+import json
+
 from sqlalchemy import select
 
 from ..db import Document, utcnow
@@ -16,6 +18,40 @@ FULLTEXT_DAYS = 35  # полный текст — для окна топ-соб�
 MAX_FULLTEXT_FETCH = 100  # за один прогон (ingest/CI), остальное — инкрементально
 
 _fulltext_budget = MAX_FULLTEXT_FETCH
+_artifact_budget = 0
+_DETAIL_KEYS = (
+    "poc_families",
+    "poc_family_labels",
+    "poc_mechanism",
+    "poc_score_breakdown",
+    "evidence_coverage",
+    "artifact_checks",
+    "poc_hypothesis",
+    "poc_requirements",
+    "poc_observable_result",
+    "poc_missing_requirements",
+    "priority_category",
+    "new_attack_discovery",
+    "analysis_status",
+)
+
+
+def _reset_artifact_budget(budget: int) -> None:
+    global _artifact_budget
+    _artifact_budget = budget
+
+
+def _clear_tbsf(doc: Document) -> None:
+    doc.tbsf_score = None
+    doc.tbsf_level = None
+    doc.tbsf_vector = None
+    doc.tbsf_rubric_version = None
+    doc.poc_status = None
+    doc.research_value_score = None
+    doc.poc_confidence = None
+    doc.artifact_status = None
+    doc.artifact_url = None
+    doc.tbsf_detail_json = None
 
 
 def _reset_fulltext_budget(budget: int = MAX_FULLTEXT_FETCH) -> None:
@@ -43,21 +79,39 @@ def _ensure_fulltext(doc: Document) -> None:
     _fulltext_budget -= 1
 
 
-def apply_tbsf(doc: Document, fetch_body: bool = True) -> None:
+def apply_tbsf(doc: Document, fetch_body: bool = True, *, probe_artifacts: bool = False) -> None:
+    global _artifact_budget
     if doc.source_type != "research":
-        doc.tbsf_score = None
-        doc.tbsf_level = None
-        doc.tbsf_vector = None
+        _clear_tbsf(doc)
         return
     if fetch_body:
         _ensure_fulltext(doc)
     text = scoring_text(doc.title, doc.summary, doc.full_text)
+    network = False
+    if probe_artifacts and _artifact_budget > 0 and "github.com" in (text or "").lower():
+        network = True
+        _artifact_budget -= 1
     result = score_research_paper(
-        doc.title, text, doc.published_at, doc.url
+        doc.title,
+        text,
+        doc.published_at,
+        doc.url,
+        has_full_text=bool(doc.full_text),
+        network=network,
     )
     doc.tbsf_score = result["tbsf_score"]
     doc.tbsf_level = result["tbsf_level"]
-    doc.tbsf_vector = result["tbsf_vector"]
+    doc.tbsf_vector = (result.get("tbsf_vector") or None)
+    doc.tbsf_rubric_version = result.get("tbsf_rubric_version")
+    doc.poc_status = result.get("poc_status")
+    doc.research_value_score = result.get("research_value_score")
+    doc.poc_confidence = result.get("poc_confidence")
+    doc.artifact_status = result.get("artifact_status")
+    doc.artifact_url = (result.get("artifact_url") or None)
+    doc.tbsf_detail_json = json.dumps(
+        {key: result.get(key) for key in _DETAIL_KEYS},
+        ensure_ascii=False,
+    )
 
 
 def rescore_all(session, fetch_fulltext: bool = True) -> int:
@@ -84,10 +138,11 @@ def rescore_recent(
     days: int = FULLTEXT_DAYS,
     budget: int = 250,
 ) -> int:
-    """Пересчёт TBSF с full_text для окна топ-событий (свежий arXiv)."""
+    """Пересчёт TBSF с full_text для свежего arXiv (окно блока TBSF)."""
     from datetime import timedelta
 
     _reset_fulltext_budget(budget)
+    _reset_artifact_budget(min(20, budget))
     since = utcnow() - timedelta(days=days)
     docs = session.scalars(
         select(Document)
@@ -107,7 +162,7 @@ def rescore_recent(
     )
     total = len(docs)
     for i, doc in enumerate(docs, 1):
-        apply_tbsf(doc, fetch_body=True)
+        apply_tbsf(doc, fetch_body=True, probe_artifacts=True)
         if i % 10 == 0 or i == total:
             session.commit()
             print(f"  TBSF recent: {i}/{total} (budget left={_fulltext_budget})", flush=True)

@@ -1,10 +1,10 @@
 """TBSF v3.2: stacking тем, консервативные штрафы, эвристики артефактов."""
 
 import unittest
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 
 from trendwatcher.tbsf.scorer import DeterministicScorer, PaperInput, RepoInfo
-from trendwatcher.tbsf.service import _repo_from_text, score_research_paper
+from trendwatcher.tbsf.service import _repo_from_text, score_research_paper, score_research_paper_v32
 
 
 class TestTopicStacking(unittest.TestCase):
@@ -58,7 +58,7 @@ class TestStrongPaperScore(unittest.TestCase):
             "Our benchmark dataset has 2000 attack examples across injection, "
             "hijacking and exfiltration."
         )
-        result = score_research_paper(
+        result = score_research_paper_v32(
             "Agent Sandbox Escape via Prompt Injection",
             text,
             published_at=published,
@@ -66,6 +66,36 @@ class TestStrongPaperScore(unittest.TestCase):
         self.assertGreaterEqual(result["tbsf_score"], 80)
         self.assertEqual(result["tbsf_level"], "🔴")
         self.assertEqual(result["tbsf_vector"], "agent_security")
+        # 2.0 не считает ссылку выполненным PoC и не ставит PRIORITY_A по аннотации.
+        current = score_research_paper(
+            "Agent Sandbox Escape via Prompt Injection",
+            text,
+            published_at=published,
+        )
+        self.assertEqual(current["tbsf_rubric_version"], "2.0.0")
+        self.assertNotEqual(current["poc_status"], "PRIORITY_A")
+        self.assertNotEqual(current["artifact_status"], "verified")
+        self.assertIn("novelty", current["poc_score_breakdown"])
+
+    def test_prompt_injection_without_own_mechanism_stays_background(self):
+        result = score_research_paper(
+            "Another jailbreak template",
+            "We introduce a jailbreak prompt for large language models. "
+            "The attacker pastes the template into the chat. There is no other mechanism.",
+            published_at=datetime.combine(date.today(), datetime.min.time()),
+        )
+        self.assertEqual(result["poc_status"], "BACKGROUND_ONLY")
+        self.assertLessEqual(result["tbsf_score"], 49)
+        self.assertFalse(result["new_attack_discovery"])
+
+    def test_llm_used_only_as_scanner_is_out_of_scope(self):
+        result = score_research_paper(
+            "Finding CVEs with an LLM",
+            "An LLM-assisted vulnerability scanner searches for CVEs in the Linux kernel "
+            "and generates exploits for traditional software.",
+            published_at=datetime.combine(date.today(), datetime.min.time()),
+        )
+        self.assertEqual(result["poc_status"], "OUT_OF_SCOPE")
 
     def test_arxiv_paper_is_not_unverifiable(self):
         scorer = DeterministicScorer()

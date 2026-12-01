@@ -10,7 +10,7 @@ from datetime import timedelta
 
 from sqlalchemy import func, select
 
-from .analytics.scoring import ti_events, top_events
+from .analytics.scoring import TBSF_TOP_DAYS, scout_papers, ti_events, top_events
 from .ingestion.health import public_report
 from .analytics.signals import classify_signals
 from .analytics.timeseries import weekly_tag_counts
@@ -39,12 +39,15 @@ def build_snapshot(session, feed_limit: int = FEED_LIMIT) -> dict:
         )
     )
     feed = build_feed(session, limit=feed_limit)
-    papers = top_events(session, days=30, limit=15)
+    papers = top_events(session, days=TBSF_TOP_DAYS, limit=10)
+    scouting = scout_papers(session, days=TBSF_TOP_DAYS, limit=8)
+    # Обзор за квартал смотрит шире окна блока и не меняет PoC-балл.
+    brief_papers = top_events(session, days=30, limit=10)
     events = ti_events(session, days=45, limit=12)
     signals = classify_signals(session)
     trends = weekly_tag_counts(session, weeks=13)
     archive = update_archive(session)
-    trend_brief = build_trend_brief(signals, papers, feed)
+    trend_brief = build_trend_brief(signals, brief_papers, feed)
     return {
         "generated_at": utcnow().isoformat(),
         "archive": archive,
@@ -54,7 +57,10 @@ def build_snapshot(session, feed_limit: int = FEED_LIMIT) -> dict:
             "last_week": last_week,
         },
         "top_events": events,
+        "tbsf_window_days": TBSF_TOP_DAYS,
+        "tbsf_rubric_version": "2.0.0",
         "tbsf_top": papers,
+        "tbsf_scout": scouting,
         "ingestion": public_report(),
         "trends": {"weeks": trends["weeks"], "series": trends["series"]},
         "signals": signals,

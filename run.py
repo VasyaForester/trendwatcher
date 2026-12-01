@@ -90,15 +90,16 @@ def main() -> None:
         print(f"site:    {site_dir}")
         print(f"archive: {zip_path}")
     elif args.command == "score-tbsf":
+        from trendwatcher.analytics.scoring import TBSF_TOP_DAYS
         from trendwatcher.db import get_session, init_db
         from trendwatcher.ingestion.compact import diet_documents, vacuum_db
         from trendwatcher.tbsf.batch import rescore_all, rescore_recent
 
         init_db()
         with get_session() as s:
-            # Сначала окно топ-событий с full_text, затем лёгкий проход по остальному.
+            # Сначала статьи окна TBSF с full_text, затем лёгкий проход по остальному.
             # Бюджет сетевых скачиваний: кэш на диске/Actions закрывает повторные прогоны.
-            n_recent = rescore_recent(s, days=35, budget=80)
+            n_recent = rescore_recent(s, days=TBSF_TOP_DAYS, budget=80)
             n_all = rescore_all(s, fetch_fulltext=False)
             diet = diet_documents(s)
         vacuum_db()
@@ -127,14 +128,14 @@ def main() -> None:
 
         uvicorn.run("trendwatcher.api.main:app", host="127.0.0.1", port=args.port)
     elif args.command == "analyze":
-        from trendwatcher.analytics.scoring import top_events
+        from trendwatcher.analytics.scoring import TBSF_TOP_DAYS, top_events
         from trendwatcher.analytics.signals import classify_signals
         from trendwatcher.db import get_session, init_db
 
         init_db()
         with get_session() as s:
             report = {
-                "top_events": top_events(s, days=30, limit=10),
+                "top_events": top_events(s, days=TBSF_TOP_DAYS, limit=10),
                 "signals": classify_signals(s),
             }
         json.dump(report, sys.stdout, ensure_ascii=False, indent=2)

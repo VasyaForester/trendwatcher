@@ -6,7 +6,7 @@ from datetime import date, datetime
 from pathlib import Path
 from typing import Any
 
-from .config_loader import RubricConfig, TopicVector, load_rubric, load_topic_vectors, load_yaml, TBSF_ROOT
+from .config_loader import RubricConfig, TopicVector, load_legacy_rubric, load_topic_vectors, load_yaml, TBSF_ROOT
 
 _SPACE_RE = re.compile(r"\s+")
 
@@ -105,7 +105,7 @@ def _vector_keywords(vector: TopicVector) -> tuple[str, ...]:
 class DeterministicScorer:
     def __init__(self, root: Path | None = None) -> None:
         self.root = root
-        self.rubric = load_rubric(root)
+        self.rubric = load_legacy_rubric(root)
         self.vectors = load_topic_vectors(root, active_only=True)
         active_ids = {v.id for v in self.vectors}
         self.fallback_vectors = [
