@@ -63,7 +63,8 @@ _GENERIC_CONTENT = frozenset(
 )
 _JUNK_SLUG_RX = re.compile(
     r"(^|_)(can|cannot|cant|could|should|would|will|shall|may|might|must|"
-    r"through|onto|with|from|for|on|via|by|of)(_|$)"
+    r"through|onto|with|from|for|on|via|by|of|against|under|within|without|"
+    r"benchmarking|evaluating|teaching|evolving|scaling|comparing|surveying)(_|$)"
 )
 # Коммерческие продукты/линейки — это не тренд, а бренд.
 _PRODUCT_TOKENS = frozenset(
@@ -132,6 +133,54 @@ _BLOCKED_SLUGS = frozenset(
         "agentic_context",
         "agentic_graph",
         "benchmark_for_agentic",
+        "supply_chain",
+        "supply_chain_attack",
+        "agent_safety",
+        "autonomous_driving",
+        "agents_against",
+        "against_prompt",
+        "benchmarking_llm_agents",
+        "benchmarking_coding_agents",
+        "benchmarking_agents",
+        "benchmarking_agentic",
+        "benchmarking_ai_agents",
+    }
+)
+# Обрывки заголовка: предлог по краю или глагол статьи вместо темы.
+_DANGLING = frozenset(
+    """
+    against under within without among between during into onto via through
+    over after before about across toward towards versus vs per than then
+    amid amongst upon
+    """.split()
+)
+_TITLE_HEAD = frozenset(
+    """
+    benchmarking evaluating evaluation teaching evolving scaling comparing
+    surveying survey revisiting introducing optimizing building learning
+    training probing attacking defending measuring assessing studying
+    exploring understanding enabling using contains missing systematic
+    controlled towards toward
+    """.split()
+)
+# Давно известные темы: это не гипотеза на следующий квартал.
+_ESTABLISHED = frozenset(
+    {
+        "supply chain",
+        "supply chain attack",
+        "agent safety",
+        "autonomous driving",
+        "injection attacks",
+        "poisoning attacks",
+        "tool calling",
+        "tool calls",
+        "web agents",
+        "agentic rag",
+        "prompt optimization",
+        "security tools",
+        "safety evaluation",
+        "systematic evaluation",
+        "artificial intelligence agent",
     }
 )
 _SEED_EXACT = frozenset({"a2a", "mcp", "rag", "rce", "ssrf"})
@@ -300,9 +349,18 @@ def _too_generic(gram: list[str]) -> bool:
     return False
 
 
+def _is_established(gram: list[str]) -> bool:
+    phrase = " ".join(t for t in gram if t not in _STOP)
+    return phrase in _ESTABLISHED
+
+
 def _is_junk_gram(gram: list[str]) -> bool:
-    """Отсекает обрезки, бренды и слишком общие n-граммы."""
+    """Отсекает обрезки, бренды, давно известные темы и слишком общие n-граммы."""
     if not gram or gram[0] in _STOP or gram[-1] in _STOP:
+        return True
+    if any(t in _DANGLING for t in gram) or gram[0] in _TITLE_HEAD:
+        return True
+    if _is_established(gram):
         return True
     if any(t in _AUX for t in gram):
         return True

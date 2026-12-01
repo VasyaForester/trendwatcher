@@ -88,6 +88,7 @@ def _fields(doc: Any) -> dict:
             "url": doc.get("url") or "",
             "published_at": _as_dt(doc.get("published_at")),
             "source_name": doc.get("source_name") or "",
+            "source_id": doc.get("source_id") or "",
             "doc_type": doc.get("doc_type") or "",
         }
     return {
@@ -96,12 +97,29 @@ def _fields(doc: Any) -> dict:
         "url": getattr(doc, "url", None) or "",
         "published_at": _as_dt(getattr(doc, "published_at", None)),
         "source_name": getattr(doc, "source_name", None) or "",
+        "source_id": getattr(doc, "source_id", None) or "",
         "doc_type": getattr(doc, "doc_type", None) or "",
     }
 
 
-def _promoted(cur_docs: int, cur_weeks: int, cur_share: float, prior_share: float, prior_docs: int) -> bool:
-    if cur_docs < MIN_DOCS or cur_weeks < MIN_WEEKS:
+def _is_arxiv(rec: dict) -> bool:
+    blob = " ".join(
+        str(rec.get(key) or "")
+        for key in ("source_id", "source_name", "url")
+    ).lower()
+    return "arxiv.org" in blob or re.search(r"\barxiv\b", blob) is not None
+
+
+def _promoted(
+    cur_docs: int,
+    cur_weeks: int,
+    cur_share: float,
+    prior_share: float,
+    prior_docs: int,
+    *,
+    outside_arxiv: int,
+) -> bool:
+    if cur_docs < MIN_DOCS or cur_weeks < MIN_WEEKS or outside_arxiv < 1:
         return False
     if prior_docs <= 0 or prior_share <= 0:
         return True
@@ -156,10 +174,12 @@ def refresh_candidates(
             "pri": set(),
             "cur_weeks": set(),
             "pri_weeks": set(),
+            "outside": set(),
             "rows": [],
             "last": None,
         }
     )
+    prepared: list[tuple[str, dict]] = []
     cur_n = 0
     pri_n = 0
     for doc in docs:
@@ -175,7 +195,9 @@ def refresh_candidates(
             pri_n += 1
         else:
             continue
-        wk = _week_start(published)
+        prepared.append((bucket, rec))
+        # Имя темы берём из заголовка. Тело новости только подтверждает, что тема
+        # живёт не в одних статьях arXiv.
         for disc in phrase_discoveries(rec["title"]):
             cid = disc["id"]
             if cid in TAXONOMY or _is_junk_tag({"tag": cid, "label": disc["label"]}):
@@ -194,10 +216,31 @@ def refresh_candidates(
                 iso = published.date().isoformat()
                 if not seen or iso < seen:
                     catalog[cid]["first_seen"] = iso
+
+    matchers: dict[str, list[re.Pattern[str]]] = {}
+    for cid, item in catalog.items():
+        compiled: list[re.Pattern[str]] = []
+        for pat in item.get("patterns") or []:
+            try:
+                compiled.append(re.compile(str(pat), re.I))
+            except re.error:
+                continue
+        if compiled:
+            matchers[cid] = compiled
+
+    for bucket, rec in prepared:
+        published = rec["published_at"]
+        wk = _week_start(published)
+        text = f"{rec['title']}\n{rec['summary']}"
+        for cid, patterns in matchers.items():
+            if not any(pat.search(text) for pat in patterns):
+                continue
             st = stats[cid]
             key = rec["url"] or rec["title"]
             st[bucket].add(key)
             st[f"{bucket}_weeks"].add(wk)
+            if bucket == "cur" and not _is_arxiv(rec):
+                st["outside"].add(key)
             if bucket == "cur" and rec["url"]:
                 st["rows"].append(rec)
             if st["last"] is None or published > st["last"]:
@@ -231,7 +274,14 @@ def refresh_candidates(
             },
         }
         memory.append(stored)
-        if not _promoted(cur_docs, cur_weeks, cur_share, prior_share, pri_docs):
+        if not _promoted(
+            cur_docs,
+            cur_weeks,
+            cur_share,
+            prior_share,
+            pri_docs,
+            outside_arxiv=len(st["outside"]),
+        ):
             continue
         promoted.append(
             {
