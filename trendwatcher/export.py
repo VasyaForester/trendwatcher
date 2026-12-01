@@ -21,7 +21,9 @@ from .enrichment.candidates import load_trend_candidates
 from .feed import build_feed
 from .synthesis.narrative import build_trend_brief
 
-FEED_LIMIT = 600
+# В файл для сайта попадают 15 записей. Более широкий набор нужен только обзору трендов.
+FEED_LIMIT = 15
+FEED_BRIEF_POOL = 600
 
 
 def build_snapshot(session, feed_limit: int = FEED_LIMIT) -> dict:
@@ -38,7 +40,8 @@ def build_snapshot(session, feed_limit: int = FEED_LIMIT) -> dict:
             Document.published_at >= utcnow() - timedelta(days=7)
         )
     )
-    feed = build_feed(session, limit=feed_limit)
+    feed_pool = build_feed(session, limit=max(feed_limit, FEED_BRIEF_POOL))
+    feed = feed_pool[:feed_limit]
     papers = top_events(session, days=TBSF_TOP_DAYS, limit=10)
     scouting = scout_papers(session, days=TBSF_TOP_DAYS, limit=8)
     # Обзор за квартал смотрит шире окна блока и не меняет PoC-балл.
@@ -47,7 +50,7 @@ def build_snapshot(session, feed_limit: int = FEED_LIMIT) -> dict:
     signals = classify_signals(session)
     trends = weekly_tag_counts(session, weeks=13)
     archive = update_archive(session)
-    trend_brief = build_trend_brief(signals, brief_papers, feed)
+    trend_brief = build_trend_brief(signals, brief_papers, feed_pool)
     return {
         "generated_at": utcnow().isoformat(),
         "archive": archive,

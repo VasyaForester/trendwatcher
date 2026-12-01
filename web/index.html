@@ -156,7 +156,7 @@
   </header>
 
   <div class="panel" style="margin-bottom:18px">
-    <h2>Лента <span class="hint">сначала 15 · до 150 · три направления · ≤25% CVE</span></h2>
+    <h2>Лента <span class="hint">15 новостей · без arXiv · три направления · ≤25% CVE</span></h2>
     <div class="controls">
       <select id="tagFilter"><option value="">Все теги</option></select>
       <select id="laneFilter">
@@ -180,7 +180,6 @@
       <label class="feed-check"><input type="checkbox" id="hideCve"> без CVE</label>
     </div>
     <div id="feed"><div class="empty">Загрузка…</div></div>
-    <button type="button" id="feedMore" class="feed-more" hidden>Показать ещё</button>
   </div>
 
   <div class="signals-grid">
@@ -466,9 +465,7 @@ const POC_STATUS = {
   OUT_OF_SCOPE: "вне области",
   INSUFFICIENT_EVIDENCE: "мало данных",
 };
-const FEED_PAGE = 15;
-const FEED_MAX = 150;
-let feedShown = FEED_PAGE;
+const FEED_LIMIT = 15;
 const LANE_LABEL = {
   attack: "атака на AI",
   abuse: "AI как инструмент",
@@ -755,12 +752,10 @@ function renderFeed() {
     (!type || d.doc_type === type || (type === "breakthrough" && d.relevance_class === "breakthrough")) &&
     (!q || (d.title + " " + d.summary).toLowerCase().includes(q))
   );
-  const shown = items.slice(0, Math.min(feedShown, FEED_MAX));
+  const shown = items.slice(0, FEED_LIMIT);
   const el = document.getElementById("feed");
-  const more = document.getElementById("feedMore");
   if (!shown.length) {
     el.innerHTML = '<div class="empty">Ничего не найдено</div>';
-    if (more) more.hidden = true;
     return;
   }
   el.innerHTML = shown.map(d => `
@@ -776,20 +771,11 @@ function renderFeed() {
         ${(d.tags || []).slice(0,4).map(t => `<span class="chip tag" onclick="filterTag('${t}')">${esc(t)}</span>`).join("")}
       </div>
     </div>`).join("");
-  if (more) {
-    const capped = Math.min(items.length, FEED_MAX);
-    more.hidden = shown.length >= capped;
-    more.textContent = `Показать ещё (${shown.length} из ${capped})`;
-  }
-}
-function resetFeedPage() {
-  feedShown = FEED_PAGE;
-  renderFeed();
 }
 
 function filterTag(tag) {
   document.getElementById("tagFilter").value = tag;
-  resetFeedPage();
+  renderFeed();
   document.getElementById("feed").scrollIntoView({ behavior: "smooth" });
 }
 
@@ -823,16 +809,12 @@ function esc(s) {
     .replace(/"/g, "&quot;");
 }
 
-document.getElementById("tagFilter").addEventListener("change", resetFeedPage);
-document.getElementById("typeFilter").addEventListener("change", resetFeedPage);
-document.getElementById("laneFilter").addEventListener("change", resetFeedPage);
-document.getElementById("hideCve").addEventListener("change", resetFeedPage);
-document.getElementById("feedMore").addEventListener("click", () => {
-  feedShown = Math.min(feedShown + FEED_PAGE, FEED_MAX);
-  renderFeed();
-});
+document.getElementById("tagFilter").addEventListener("change", renderFeed);
+document.getElementById("typeFilter").addEventListener("change", renderFeed);
+document.getElementById("laneFilter").addEventListener("change", renderFeed);
+document.getElementById("hideCve").addEventListener("change", renderFeed);
 document.getElementById("searchBox").addEventListener("input", () => {
-  clearTimeout(searchTimer); searchTimer = setTimeout(resetFeedPage, 250);
+  clearTimeout(searchTimer); searchTimer = setTimeout(renderFeed, 250);
 });
 
 document.getElementById("restoreSignals")?.addEventListener("click", restoreHiddenSignals);
