@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02T11:31:30.185858",
+  "updated_at": "2026-12-02T17:52:03.761216",
   "items": [
     {
       "id": "context_protocol",
@@ -34,7 +34,7 @@
           "weeks_hit": 10
         },
         "2026-Q4": {
-          "docs": 60,
+          "docs": 63,
           "weeks_hit": 9
         }
       }
@@ -43,7 +43,7 @@
       "id": "single_agent",
       "label": "Single agent",
       "first_seen": "2026-08-27",
-      "last_seen": "2026-11-30",
+      "last_seen": "2026-12-01",
       "patterns": [
         "\\bsingle[- ]+agent\\b"
       ],
@@ -53,7 +53,7 @@
           "weeks_hit": 13
         },
         "2026-Q4": {
-          "docs": 59,
+          "docs": 60,
           "weeks_hit": 10
         }
       }
@@ -81,7 +81,7 @@
       "id": "agent_collaboration",
       "label": "Agent collaboration",
       "first_seen": "2026-07-16",
-      "last_seen": "2026-11-27",
+      "last_seen": "2026-12-01",
       "patterns": [
         "\\bagent[- ]+collaboration\\b"
       ],
@@ -91,8 +91,8 @@
           "weeks_hit": 10
         },
         "2026-Q4": {
-          "docs": 48,
-          "weeks_hit": 9
+          "docs": 49,
+          "weeks_hit": 10
         }
       }
     },
@@ -116,29 +116,10 @@
       }
     },
     {
-      "id": "whether_agents",
-      "label": "Whether agents",
-      "first_seen": "2026-08-29",
-      "last_seen": "2026-11-30",
-      "patterns": [
-        "\\bwhether[- ]+agents\\b"
-      ],
-      "quarters": {
-        "2026-Q3": {
-          "docs": 22,
-          "weeks_hit": 10
-        },
-        "2026-Q4": {
-          "docs": 37,
-          "weeks_hit": 10
-        }
-      }
-    },
-    {
       "id": "agents_act",
       "label": "Agents act",
       "first_seen": "2026-07-24",
-      "last_seen": "2026-11-30",
+      "last_seen": "2026-12-01",
       "patterns": [
         "\\bagents[- ]+act\\b"
       ],
@@ -148,8 +129,46 @@
           "weeks_hit": 9
         },
         "2026-Q4": {
-          "docs": 36,
+          "docs": 38,
           "weeks_hit": 9
+        }
+      }
+    },
+    {
+      "id": "whether_agents",
+      "label": "Whether agents",
+      "first_seen": "2026-08-29",
+      "last_seen": "2026-12-01",
+      "patterns": [
+        "\\bwhether[- ]+agents\\b"
+      ],
+      "quarters": {
+        "2026-Q3": {
+          "docs": 22,
+          "weeks_hit": 10
+        },
+        "2026-Q4": {
+          "docs": 38,
+          "weeks_hit": 10
+        }
+      }
+    },
+    {
+      "id": "multiple_agents",
+      "label": "Multiple agents",
+      "first_seen": "2026-10-14",
+      "last_seen": "2026-12-01",
+      "patterns": [
+        "\\bmultiple[- ]+agents\\b"
+      ],
+      "quarters": {
+        "2026-Q3": {
+          "docs": 22,
+          "weeks_hit": 11
+        },
+        "2026-Q4": {
+          "docs": 34,
+          "weeks_hit": 10
         }
       }
     },
@@ -173,17 +192,17 @@
       }
     },
     {
-      "id": "multiple_agents",
-      "label": "Multiple agents",
-      "first_seen": "2026-10-14",
-      "last_seen": "2026-11-25",
+      "id": "reusable_skills",
+      "label": "Reusable skills",
+      "first_seen": "2026-08-06",
+      "last_seen": "2026-12-01",
       "patterns": [
-        "\\bmultiple[- ]+agents\\b"
+        "\\breusable[- ]+skills\\b"
       ],
       "quarters": {
         "2026-Q3": {
-          "docs": 22,
-          "weeks_hit": 11
+          "docs": 40,
+          "weeks_hit": 13
         },
         "2026-Q4": {
           "docs": 32,
@@ -230,21 +249,21 @@
       }
     },
     {
-      "id": "reusable_skills",
-      "label": "Reusable skills",
-      "first_seen": "2026-08-06",
-      "last_seen": "2026-11-29",
+      "id": "context_inference",
+      "label": "Context inference",
+      "first_seen": "2026-08-18",
+      "last_seen": "2026-12-01",
       "patterns": [
-        "\\breusable[- ]+skills\\b"
+        "\\bcontext[- ]+inference\\b"
       ],
       "quarters": {
         "2026-Q3": {
-          "docs": 40,
-          "weeks_hit": 13
+          "docs": 37,
+          "weeks_hit": 12
         },
         "2026-Q4": {
-          "docs": 30,
-          "weeks_hit": 8
+          "docs": 29,
+          "weeks_hit": 9
         }
       }
     },
@@ -264,25 +283,6 @@
         "2026-Q4": {
           "docs": 29,
           "weeks_hit": 10
-        }
-      }
-    },
-    {
-      "id": "context_inference",
-      "label": "Context inference",
-      "first_seen": "2026-08-18",
-      "last_seen": "2026-11-30",
-      "patterns": [
-        "\\bcontext[- ]+inference\\b"
-      ],
-      "quarters": {
-        "2026-Q3": {
-          "docs": 37,
-          "weeks_hit": 12
-        },
-        "2026-Q4": {
-          "docs": 28,
-          "weeks_hit": 9
         }
       }
     },
@@ -344,6 +344,25 @@
       }
     },
     {
+      "id": "sandbox_escape",
+      "label": "Sandbox escape",
+      "first_seen": "2026-07-20",
+      "last_seen": "2026-11-28",
+      "patterns": [
+        "\\bsandbox[- ]+escape\\b"
+      ],
+      "quarters": {
+        "2026-Q3": {
+          "docs": 7,
+          "weeks_hit": 4
+        },
+        "2026-Q4": {
+          "docs": 26,
+          "weeks_hit": 7
+        }
+      }
+    },
+    {
       "id": "continuous_artificial_intelligence_agent",
       "label": "Continuous artificial intelligence agent",
       "first_seen": "2026-08-11",
@@ -363,21 +382,21 @@
       }
     },
     {
-      "id": "sandbox_escape",
-      "label": "Sandbox escape",
-      "first_seen": "2026-07-20",
-      "last_seen": "2026-11-28",
+      "id": "gpu_memory",
+      "label": "Gpu memory",
+      "first_seen": "2026-10-22",
+      "last_seen": "2026-12-01",
       "patterns": [
-        "\\bsandbox[- ]+escape\\b"
+        "\\bgpu[- ]+memory\\b"
       ],
       "quarters": {
         "2026-Q3": {
-          "docs": 7,
-          "weeks_hit": 4
+          "docs": 16,
+          "weeks_hit": 10
         },
         "2026-Q4": {
           "docs": 25,
-          "weeks_hit": 7
+          "weeks_hit": 8
         }
       }
     },
@@ -392,25 +411,6 @@
       "quarters": {
         "2026-Q3": {
           "docs": 20,
-          "weeks_hit": 10
-        },
-        "2026-Q4": {
-          "docs": 24,
-          "weeks_hit": 7
-        }
-      }
-    },
-    {
-      "id": "gpu_memory",
-      "label": "Gpu memory",
-      "first_seen": "2026-10-22",
-      "last_seen": "2026-11-29",
-      "patterns": [
-        "\\bgpu[- ]+memory\\b"
-      ],
-      "quarters": {
-        "2026-Q3": {
-          "docs": 16,
           "weeks_hit": 10
         },
         "2026-Q4": {
@@ -477,6 +477,25 @@
       }
     },
     {
+      "id": "tool_execution",
+      "label": "Tool execution",
+      "first_seen": "2026-07-28",
+      "last_seen": "2026-12-01",
+      "patterns": [
+        "\\btool[- ]+execution\\b"
+      ],
+      "quarters": {
+        "2026-Q3": {
+          "docs": 15,
+          "weeks_hit": 8
+        },
+        "2026-Q4": {
+          "docs": 22,
+          "weeks_hit": 8
+        }
+      }
+    },
+    {
       "id": "agent_execution",
       "label": "Agent execution",
       "first_seen": "2026-07-28",
@@ -534,17 +553,17 @@
       }
     },
     {
-      "id": "tool_execution",
-      "label": "Tool execution",
-      "first_seen": "2026-07-28",
-      "last_seen": "2026-11-20",
+      "id": "ki_agenten",
+      "label": "Ki agenten",
+      "first_seen": "2026-11-18",
+      "last_seen": "2026-12-02",
       "patterns": [
-        "\\btool[- ]+execution\\b"
+        "\\bki[- ]+agenten\\b"
       ],
       "quarters": {
         "2026-Q3": {
-          "docs": 15,
-          "weeks_hit": 8
+          "docs": 2,
+          "weeks_hit": 2
         },
         "2026-Q4": {
           "docs": 21,
@@ -572,21 +591,40 @@
       }
     },
     {
-      "id": "ki_agenten",
-      "label": "Ki agenten",
-      "first_seen": "2026-11-18",
+      "id": "agent_actions",
+      "label": "Agent actions",
+      "first_seen": "2026-08-03",
       "last_seen": "2026-12-01",
       "patterns": [
-        "\\bki[- ]+agenten\\b"
+        "\\bagent[- ]+actions\\b"
       ],
       "quarters": {
         "2026-Q3": {
-          "docs": 2,
-          "weeks_hit": 2
+          "docs": 13,
+          "weeks_hit": 7
         },
         "2026-Q4": {
           "docs": 20,
-          "weeks_hit": 7
+          "weeks_hit": 10
+        }
+      }
+    },
+    {
+      "id": "agent_communication",
+      "label": "Agent communication",
+      "first_seen": "2026-09-05",
+      "last_seen": "2026-11-30",
+      "patterns": [
+        "\\bagent[- ]+communication\\b"
+      ],
+      "quarters": {
+        "2026-Q3": {
+          "docs": 16,
+          "weeks_hit": 8
+        },
+        "2026-Q4": {
+          "docs": 20,
+          "weeks_hit": 10
         }
       }
     },
@@ -606,44 +644,6 @@
         "2026-Q4": {
           "docs": 20,
           "weeks_hit": 8
-        }
-      }
-    },
-    {
-      "id": "agent_actions",
-      "label": "Agent actions",
-      "first_seen": "2026-08-03",
-      "last_seen": "2026-11-30",
-      "patterns": [
-        "\\bagent[- ]+actions\\b"
-      ],
-      "quarters": {
-        "2026-Q3": {
-          "docs": 13,
-          "weeks_hit": 7
-        },
-        "2026-Q4": {
-          "docs": 19,
-          "weeks_hit": 10
-        }
-      }
-    },
-    {
-      "id": "agent_communication",
-      "label": "Agent communication",
-      "first_seen": "2026-09-05",
-      "last_seen": "2026-11-30",
-      "patterns": [
-        "\\bagent[- ]+communication\\b"
-      ],
-      "quarters": {
-        "2026-Q3": {
-          "docs": 16,
-          "weeks_hit": 8
-        },
-        "2026-Q4": {
-          "docs": 19,
-          "weeks_hit": 10
         }
       }
     },
@@ -724,6 +724,25 @@
       }
     },
     {
+      "id": "context_compaction",
+      "label": "Context compaction",
+      "first_seen": "2026-08-02",
+      "last_seen": "2026-12-01",
+      "patterns": [
+        "\\bcontext[- ]+compaction\\b"
+      ],
+      "quarters": {
+        "2026-Q3": {
+          "docs": 2,
+          "weeks_hit": 2
+        },
+        "2026-Q4": {
+          "docs": 18,
+          "weeks_hit": 8
+        }
+      }
+    },
+    {
       "id": "context_length",
       "label": "Context length",
       "first_seen": "2026-10-15",
@@ -735,6 +754,25 @@
         "2026-Q3": {
           "docs": 24,
           "weeks_hit": 11
+        },
+        "2026-Q4": {
+          "docs": 18,
+          "weeks_hit": 9
+        }
+      }
+    },
+    {
+      "id": "personal_agents",
+      "label": "Personal agents",
+      "first_seen": "2026-07-12",
+      "last_seen": "2026-12-01",
+      "patterns": [
+        "\\bpersonal[- ]+agents\\b"
+      ],
+      "quarters": {
+        "2026-Q3": {
+          "docs": 6,
+          "weeks_hit": 5
         },
         "2026-Q4": {
           "docs": 18,
@@ -762,21 +800,40 @@
       }
     },
     {
-      "id": "context_compaction",
-      "label": "Context compaction",
-      "first_seen": "2026-08-02",
-      "last_seen": "2026-11-30",
+      "id": "agents_write",
+      "label": "Agents write",
+      "first_seen": "2026-09-28",
+      "last_seen": "2026-12-01",
       "patterns": [
-        "\\bcontext[- ]+compaction\\b"
+        "\\bagents[- ]+write\\b"
       ],
       "quarters": {
         "2026-Q3": {
-          "docs": 2,
-          "weeks_hit": 2
+          "docs": 7,
+          "weeks_hit": 4
         },
         "2026-Q4": {
           "docs": 17,
           "weeks_hit": 8
+        }
+      }
+    },
+    {
+      "id": "call_tools",
+      "label": "Call tools",
+      "first_seen": "2026-10-07",
+      "last_seen": "2026-12-01",
+      "patterns": [
+        "\\bcall[- ]+tools\\b"
+      ],
+      "quarters": {
+        "2026-Q3": {
+          "docs": 21,
+          "weeks_hit": 11
+        },
+        "2026-Q4": {
+          "docs": 17,
+          "weeks_hit": 9
         }
       }
     },
@@ -800,25 +857,6 @@
       }
     },
     {
-      "id": "personal_agents",
-      "label": "Personal agents",
-      "first_seen": "2026-07-12",
-      "last_seen": "2026-11-30",
-      "patterns": [
-        "\\bpersonal[- ]+agents\\b"
-      ],
-      "quarters": {
-        "2026-Q3": {
-          "docs": 6,
-          "weeks_hit": 5
-        },
-        "2026-Q4": {
-          "docs": 17,
-          "weeks_hit": 9
-        }
-      }
-    },
-    {
       "id": "shared_memory",
       "label": "Shared memory",
       "first_seen": "2026-08-11",
@@ -834,6 +872,25 @@
         "2026-Q4": {
           "docs": 17,
           "weeks_hit": 9
+        }
+      }
+    },
+    {
+      "id": "agentic_workloads",
+      "label": "Agentic workloads",
+      "first_seen": "2026-07-07",
+      "last_seen": "2026-12-01",
+      "patterns": [
+        "\\bagentic[- ]+workloads\\b"
+      ],
+      "quarters": {
+        "2026-Q3": {
+          "docs": 12,
+          "weeks_hit": 8
+        },
+        "2026-Q4": {
+          "docs": 16,
+          "weeks_hit": 7
         }
       }
     },
@@ -876,40 +933,21 @@
       }
     },
     {
-      "id": "agents_write",
-      "label": "Agents write",
-      "first_seen": "2026-09-28",
-      "last_seen": "2026-11-25",
+      "id": "engineering_agents",
+      "label": "Engineering agents",
+      "first_seen": "2026-07-30",
+      "last_seen": "2026-12-01",
       "patterns": [
-        "\\bagents[- ]+write\\b"
+        "\\bengineering[- ]+agents\\b"
       ],
       "quarters": {
         "2026-Q3": {
-          "docs": 7,
-          "weeks_hit": 4
+          "docs": 16,
+          "weeks_hit": 8
         },
         "2026-Q4": {
           "docs": 16,
           "weeks_hit": 7
-        }
-      }
-    },
-    {
-      "id": "call_tools",
-      "label": "Call tools",
-      "first_seen": "2026-10-07",
-      "last_seen": "2026-11-19",
-      "patterns": [
-        "\\bcall[- ]+tools\\b"
-      ],
-      "quarters": {
-        "2026-Q3": {
-          "docs": 21,
-          "weeks_hit": 11
-        },
-        "2026-Q4": {
-          "docs": 16,
-          "weeks_hit": 8
         }
       }
     },
@@ -1028,21 +1066,21 @@
       }
     },
     {
-      "id": "engineering_agents",
-      "label": "Engineering agents",
-      "first_seen": "2026-07-30",
-      "last_seen": "2026-11-28",
+      "id": "procedural_memory",
+      "label": "Procedural memory",
+      "first_seen": "2026-08-23",
+      "last_seen": "2026-12-01",
       "patterns": [
-        "\\bengineering[- ]+agents\\b"
+        "\\bprocedural[- ]+memory\\b"
       ],
       "quarters": {
         "2026-Q3": {
-          "docs": 16,
-          "weeks_hit": 8
+          "docs": 5,
+          "weeks_hit": 5
         },
         "2026-Q4": {
           "docs": 15,
-          "weeks_hit": 6
+          "weeks_hit": 10
         }
       }
     },
@@ -1100,44 +1138,6 @@
         "2026-Q4": {
           "docs": 14,
           "weeks_hit": 8
-        }
-      }
-    },
-    {
-      "id": "procedural_memory",
-      "label": "Procedural memory",
-      "first_seen": "2026-08-23",
-      "last_seen": "2026-11-25",
-      "patterns": [
-        "\\bprocedural[- ]+memory\\b"
-      ],
-      "quarters": {
-        "2026-Q3": {
-          "docs": 5,
-          "weeks_hit": 5
-        },
-        "2026-Q4": {
-          "docs": 14,
-          "weeks_hit": 9
-        }
-      }
-    },
-    {
-      "id": "agentic_workloads",
-      "label": "Agentic workloads",
-      "first_seen": "2026-07-07",
-      "last_seen": "2026-12-01",
-      "patterns": [
-        "\\bagentic[- ]+workloads\\b"
-      ],
-      "quarters": {
-        "2026-Q3": {
-          "docs": 12,
-          "weeks_hit": 8
-        },
-        "2026-Q4": {
-          "docs": 13,
-          "weeks_hit": 7
         }
       }
     },
@@ -1313,6 +1313,44 @@
       }
     },
     {
+      "id": "agents_autonomously",
+      "label": "Agents autonomously",
+      "first_seen": "2026-08-28",
+      "last_seen": "2026-12-01",
+      "patterns": [
+        "\\bagents[- ]+autonomously\\b"
+      ],
+      "quarters": {
+        "2026-Q3": {
+          "docs": 7,
+          "weeks_hit": 6
+        },
+        "2026-Q4": {
+          "docs": 12,
+          "weeks_hit": 9
+        }
+      }
+    },
+    {
+      "id": "agents_capable",
+      "label": "Agents capable",
+      "first_seen": "2026-08-17",
+      "last_seen": "2026-12-01",
+      "patterns": [
+        "\\bagents[- ]+capable\\b"
+      ],
+      "quarters": {
+        "2026-Q3": {
+          "docs": 16,
+          "weeks_hit": 9
+        },
+        "2026-Q4": {
+          "docs": 12,
+          "weeks_hit": 7
+        }
+      }
+    },
+    {
       "id": "agents_keep",
       "label": "Agents keep",
       "first_seen": "2026-09-03",
@@ -1351,6 +1389,25 @@
       }
     },
     {
+      "id": "agents_require",
+      "label": "Agents require",
+      "first_seen": "2026-09-02",
+      "last_seen": "2026-12-01",
+      "patterns": [
+        "\\bagents[- ]+require\\b"
+      ],
+      "quarters": {
+        "2026-Q3": {
+          "docs": 19,
+          "weeks_hit": 8
+        },
+        "2026-Q4": {
+          "docs": 12,
+          "weeks_hit": 7
+        }
+      }
+    },
+    {
       "id": "any_agent",
       "label": "Any agent",
       "first_seen": "2026-11-18",
@@ -1370,6 +1427,25 @@
       }
     },
     {
+      "id": "medical_agents",
+      "label": "Medical agents",
+      "first_seen": "2026-07-10",
+      "last_seen": "2026-12-01",
+      "patterns": [
+        "\\bmedical[- ]+agents\\b"
+      ],
+      "quarters": {
+        "2026-Q3": {
+          "docs": 4,
+          "weeks_hit": 4
+        },
+        "2026-Q4": {
+          "docs": 12,
+          "weeks_hit": 6
+        }
+      }
+    },
+    {
       "id": "voice_agent",
       "label": "Voice agent",
       "first_seen": "2026-07-29",
@@ -1385,6 +1461,25 @@
         "2026-Q4": {
           "docs": 12,
           "weeks_hit": 4
+        }
+      }
+    },
+    {
+      "id": "agent_evaluations",
+      "label": "Agent evaluations",
+      "first_seen": "2026-07-15",
+      "last_seen": "2026-12-01",
+      "patterns": [
+        "\\bagent[- ]+evaluations\\b"
+      ],
+      "quarters": {
+        "2026-Q3": {
+          "docs": 15,
+          "weeks_hit": 9
+        },
+        "2026-Q4": {
+          "docs": 11,
+          "weeks_hit": 7
         }
       }
     },
@@ -1423,101 +1518,6 @@
         "2026-Q4": {
           "docs": 11,
           "weeks_hit": 7
-        }
-      }
-    },
-    {
-      "id": "agent_trajectory",
-      "label": "Agent trajectory",
-      "first_seen": "2026-07-20",
-      "last_seen": "2026-11-30",
-      "patterns": [
-        "\\bagent[- ]+trajectory\\b"
-      ],
-      "quarters": {
-        "2026-Q3": {
-          "docs": 13,
-          "weeks_hit": 9
-        },
-        "2026-Q4": {
-          "docs": 11,
-          "weeks_hit": 6
-        }
-      }
-    },
-    {
-      "id": "agentic_web",
-      "label": "Agentic web",
-      "first_seen": "2026-09-06",
-      "last_seen": "2026-11-30",
-      "patterns": [
-        "\\bagentic[- ]+web\\b"
-      ],
-      "quarters": {
-        "2026-Q3": {
-          "docs": 3,
-          "weeks_hit": 3
-        },
-        "2026-Q4": {
-          "docs": 11,
-          "weeks_hit": 6
-        }
-      }
-    },
-    {
-      "id": "agents_capable",
-      "label": "Agents capable",
-      "first_seen": "2026-08-17",
-      "last_seen": "2026-11-28",
-      "patterns": [
-        "\\bagents[- ]+capable\\b"
-      ],
-      "quarters": {
-        "2026-Q3": {
-          "docs": 16,
-          "weeks_hit": 9
-        },
-        "2026-Q4": {
-          "docs": 11,
-          "weeks_hit": 6
-        }
-      }
-    },
-    {
-      "id": "agents_require",
-      "label": "Agents require",
-      "first_seen": "2026-09-02",
-      "last_seen": "2026-11-30",
-      "patterns": [
-        "\\bagents[- ]+require\\b"
-      ],
-      "quarters": {
-        "2026-Q3": {
-          "docs": 19,
-          "weeks_hit": 8
-        },
-        "2026-Q4": {
-          "docs": 11,
-          "weeks_hit": 7
-        }
-      }
-    },
-    {
-      "id": "context_compression",
-      "label": "Context compression",
-      "first_seen": "2026-07-10",
-      "last_seen": "2026-11-28",
-      "patterns": [
-        "\\bcontext[- ]+compression\\b"
-      ],
-      "quarters": {
-        "2026-Q3": {
-          "docs": 18,
-          "weeks_hit": 12
-        },
-        "2026-Q4": {
-          "docs": 11,
-          "weeks_hit": 5
         }
       }
     }
