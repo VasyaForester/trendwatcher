@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T08:55:35.310902",
+  "updated_at": "2026-12-03T16:10:09.367135",
   "items": [
     {
       "id": "context_protocol",
@@ -363,6 +363,25 @@
       }
     },
     {
+      "id": "agents_learn",
+      "label": "Agents learn",
+      "first_seen": "2026-07-28",
+      "last_seen": "2026-12-03",
+      "patterns": [
+        "\\bagents[- ]+learn\\b"
+      ],
+      "quarters": {
+        "2026-Q3": {
+          "docs": 17,
+          "weeks_hit": 10
+        },
+        "2026-Q4": {
+          "docs": 25,
+          "weeks_hit": 8
+        }
+      }
+    },
+    {
       "id": "continuous_artificial_intelligence_agent",
       "label": "Continuous artificial intelligence agent",
       "first_seen": "2026-08-11",
@@ -416,25 +435,6 @@
         "2026-Q4": {
           "docs": 24,
           "weeks_hit": 7
-        }
-      }
-    },
-    {
-      "id": "agents_learn",
-      "label": "Agents learn",
-      "first_seen": "2026-07-28",
-      "last_seen": "2026-12-02",
-      "patterns": [
-        "\\bagents[- ]+learn\\b"
-      ],
-      "quarters": {
-        "2026-Q3": {
-          "docs": 17,
-          "weeks_hit": 10
-        },
-        "2026-Q4": {
-          "docs": 24,
-          "weeks_hit": 8
         }
       }
     },
