@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T17:07:00.944830",
+  "updated_at": "2026-12-04T21:52:55.538297",
   "items": [
     {
       "id": "context_protocol",
@@ -553,6 +553,25 @@
       }
     },
     {
+      "id": "agent_actions",
+      "label": "Agent actions",
+      "first_seen": "2026-08-03",
+      "last_seen": "2026-12-04",
+      "patterns": [
+        "\\bagent[- ]+actions\\b"
+      ],
+      "quarters": {
+        "2026-Q3": {
+          "docs": 13,
+          "weeks_hit": 7
+        },
+        "2026-Q4": {
+          "docs": 22,
+          "weeks_hit": 10
+        }
+      }
+    },
+    {
       "id": "ki_agenten",
       "label": "Ki agenten",
       "first_seen": "2026-11-18",
@@ -606,25 +625,6 @@
         "2026-Q4": {
           "docs": 22,
           "weeks_hit": 9
-        }
-      }
-    },
-    {
-      "id": "agent_actions",
-      "label": "Agent actions",
-      "first_seen": "2026-08-03",
-      "last_seen": "2026-12-02",
-      "patterns": [
-        "\\bagent[- ]+actions\\b"
-      ],
-      "quarters": {
-        "2026-Q3": {
-          "docs": 13,
-          "weeks_hit": 7
-        },
-        "2026-Q4": {
-          "docs": 21,
-          "weeks_hit": 10
         }
       }
     },
