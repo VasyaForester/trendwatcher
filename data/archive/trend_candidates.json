@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05T02:56:13.188055",
+  "updated_at": "2026-12-05T17:19:47.455769",
   "items": [
     {
       "id": "context_protocol",
@@ -306,6 +306,25 @@
       }
     },
     {
+      "id": "sandbox_escape",
+      "label": "Sandbox escape",
+      "first_seen": "2026-07-20",
+      "last_seen": "2026-12-01",
+      "patterns": [
+        "\\bsandbox[- ]+escape\\b"
+      ],
+      "quarters": {
+        "2026-Q3": {
+          "docs": 7,
+          "weeks_hit": 4
+        },
+        "2026-Q4": {
+          "docs": 28,
+          "weeks_hit": 8
+        }
+      }
+    },
+    {
       "id": "specialized_agents",
       "label": "Specialized agents",
       "first_seen": "2026-10-30",
@@ -378,25 +397,6 @@
         "2026-Q4": {
           "docs": 26,
           "weeks_hit": 8
-        }
-      }
-    },
-    {
-      "id": "sandbox_escape",
-      "label": "Sandbox escape",
-      "first_seen": "2026-07-20",
-      "last_seen": "2026-11-28",
-      "patterns": [
-        "\\bsandbox[- ]+escape\\b"
-      ],
-      "quarters": {
-        "2026-Q3": {
-          "docs": 7,
-          "weeks_hit": 4
-        },
-        "2026-Q4": {
-          "docs": 26,
-          "weeks_hit": 7
         }
       }
     },
