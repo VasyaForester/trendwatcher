@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05T17:19:47.455769",
+  "updated_at": "2026-12-05T22:32:56.463902",
   "items": [
     {
       "id": "context_protocol",
@@ -876,6 +876,25 @@
       }
     },
     {
+      "id": "agentic_workloads",
+      "label": "Agentic workloads",
+      "first_seen": "2026-07-07",
+      "last_seen": "2026-12-01",
+      "patterns": [
+        "\\bagentic[- ]+workloads\\b"
+      ],
+      "quarters": {
+        "2026-Q3": {
+          "docs": 12,
+          "weeks_hit": 8
+        },
+        "2026-Q4": {
+          "docs": 17,
+          "weeks_hit": 7
+        }
+      }
+    },
+    {
       "id": "call_tools",
       "label": "Call tools",
       "first_seen": "2026-10-07",
@@ -929,25 +948,6 @@
         "2026-Q4": {
           "docs": 16,
           "weeks_hit": 9
-        }
-      }
-    },
-    {
-      "id": "agentic_workloads",
-      "label": "Agentic workloads",
-      "first_seen": "2026-07-07",
-      "last_seen": "2026-12-01",
-      "patterns": [
-        "\\bagentic[- ]+workloads\\b"
-      ],
-      "quarters": {
-        "2026-Q3": {
-          "docs": 12,
-          "weeks_hit": 8
-        },
-        "2026-Q4": {
-          "docs": 16,
-          "weeks_hit": 7
         }
       }
     },
