@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T08:12:49.189802",
+  "updated_at": "2026-12-11T12:16:22.983144",
   "items": [
     {
       "id": "context_protocol",
@@ -724,6 +724,25 @@
       }
     },
     {
+      "id": "agents_improve",
+      "label": "Agents improve",
+      "first_seen": "2026-07-29",
+      "last_seen": "2026-12-10",
+      "patterns": [
+        "\\bagents[- ]+improve\\b"
+      ],
+      "quarters": {
+        "2026-Q3": {
+          "docs": 10,
+          "weeks_hit": 6
+        },
+        "2026-Q4": {
+          "docs": 22,
+          "weeks_hit": 9
+        }
+      }
+    },
+    {
       "id": "external_memory",
       "label": "External memory",
       "first_seen": "2026-10-16",
@@ -758,25 +777,6 @@
         "2026-Q4": {
           "docs": 21,
           "weeks_hit": 10
-        }
-      }
-    },
-    {
-      "id": "agents_improve",
-      "label": "Agents improve",
-      "first_seen": "2026-07-29",
-      "last_seen": "2026-12-08",
-      "patterns": [
-        "\\bagents[- ]+improve\\b"
-      ],
-      "quarters": {
-        "2026-Q3": {
-          "docs": 10,
-          "weeks_hit": 6
-        },
-        "2026-Q4": {
-          "docs": 21,
-          "weeks_hit": 9
         }
       }
     },
