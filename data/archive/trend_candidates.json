@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T12:16:22.983144",
+  "updated_at": "2026-12-12T02:04:47.151457",
   "items": [
     {
       "id": "context_protocol",
@@ -325,6 +325,25 @@
       }
     },
     {
+      "id": "sandbox_escape",
+      "label": "Sandbox escape",
+      "first_seen": "2026-07-20",
+      "last_seen": "2026-12-11",
+      "patterns": [
+        "\\bsandbox[- ]+escape\\b"
+      ],
+      "quarters": {
+        "2026-Q3": {
+          "docs": 7,
+          "weeks_hit": 4
+        },
+        "2026-Q4": {
+          "docs": 33,
+          "weeks_hit": 9
+        }
+      }
+    },
+    {
       "id": "gpu_memory",
       "label": "Gpu memory",
       "first_seen": "2026-10-22",
@@ -336,25 +355,6 @@
         "2026-Q3": {
           "docs": 16,
           "weeks_hit": 10
-        },
-        "2026-Q4": {
-          "docs": 32,
-          "weeks_hit": 9
-        }
-      }
-    },
-    {
-      "id": "sandbox_escape",
-      "label": "Sandbox escape",
-      "first_seen": "2026-07-20",
-      "last_seen": "2026-12-10",
-      "patterns": [
-        "\\bsandbox[- ]+escape\\b"
-      ],
-      "quarters": {
-        "2026-Q3": {
-          "docs": 7,
-          "weeks_hit": 4
         },
         "2026-Q4": {
           "docs": 32,
