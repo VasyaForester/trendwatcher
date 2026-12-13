@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T10:18:58.073669",
+  "updated_at": "2026-12-13T23:53:00.774926",
   "items": [
     {
       "id": "context_protocol",
@@ -119,7 +119,7 @@
       "id": "agent_behavior",
       "label": "Agent behavior",
       "first_seen": "2026-07-19",
-      "last_seen": "2026-12-10",
+      "last_seen": "2026-12-13",
       "patterns": [
         "\\bagent[- ]+behavior\\b"
       ],
@@ -129,7 +129,7 @@
           "weeks_hit": 13
         },
         "2026-Q4": {
-          "docs": 46,
+          "docs": 47,
           "weeks_hit": 11
         }
       }
@@ -876,6 +876,25 @@
       }
     },
     {
+      "id": "agents_take",
+      "label": "Agents take",
+      "first_seen": "2026-11-06",
+      "last_seen": "2026-12-13",
+      "patterns": [
+        "\\bagents[- ]+take\\b"
+      ],
+      "quarters": {
+        "2026-Q3": {
+          "docs": 12,
+          "weeks_hit": 7
+        },
+        "2026-Q4": {
+          "docs": 19,
+          "weeks_hit": 11
+        }
+      }
+    },
+    {
       "id": "agents_work",
       "label": "Agents work",
       "first_seen": "2026-09-16",
@@ -986,25 +1005,6 @@
         "2026-Q4": {
           "docs": 18,
           "weeks_hit": 8
-        }
-      }
-    },
-    {
-      "id": "agents_take",
-      "label": "Agents take",
-      "first_seen": "2026-11-06",
-      "last_seen": "2026-12-08",
-      "patterns": [
-        "\\bagents[- ]+take\\b"
-      ],
-      "quarters": {
-        "2026-Q3": {
-          "docs": 12,
-          "weeks_hit": 7
-        },
-        "2026-Q4": {
-          "docs": 18,
-          "weeks_hit": 11
         }
       }
     },
