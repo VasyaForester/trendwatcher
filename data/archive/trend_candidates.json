@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-14T09:53:54.398775",
+  "updated_at": "2026-12-15T03:35:04.985978",
   "items": [
     {
       "id": "context_protocol",
       "label": "Context protocol",
       "first_seen": "2026-07-06",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-14",
       "patterns": [
         "\\bcontext[- ]+protocol\\b"
       ],
@@ -15,8 +15,8 @@
           "weeks_hit": 13
         },
         "2026-Q4": {
-          "docs": 80,
-          "weeks_hit": 11
+          "docs": 81,
+          "weeks_hit": 12
         }
       }
     },
@@ -306,6 +306,25 @@
       }
     },
     {
+      "id": "one_agent",
+      "label": "One agent",
+      "first_seen": "2026-10-14",
+      "last_seen": "2026-12-14",
+      "patterns": [
+        "\\bone[- ]+agent\\b"
+      ],
+      "quarters": {
+        "2026-Q3": {
+          "docs": 14,
+          "weeks_hit": 8
+        },
+        "2026-Q4": {
+          "docs": 34,
+          "weeks_hit": 12
+        }
+      }
+    },
+    {
       "id": "sandbox_escape",
       "label": "Sandbox escape",
       "first_seen": "2026-07-20",
@@ -340,25 +359,6 @@
         "2026-Q4": {
           "docs": 33,
           "weeks_hit": 9
-        }
-      }
-    },
-    {
-      "id": "one_agent",
-      "label": "One agent",
-      "first_seen": "2026-10-14",
-      "last_seen": "2026-12-10",
-      "patterns": [
-        "\\bone[- ]+agent\\b"
-      ],
-      "quarters": {
-        "2026-Q3": {
-          "docs": 14,
-          "weeks_hit": 8
-        },
-        "2026-Q4": {
-          "docs": 33,
-          "weeks_hit": 11
         }
       }
     },
@@ -629,6 +629,25 @@
       }
     },
     {
+      "id": "ki_agenten",
+      "label": "Ki agenten",
+      "first_seen": "2026-11-18",
+      "last_seen": "2026-12-14",
+      "patterns": [
+        "\\bki[- ]+agenten\\b"
+      ],
+      "quarters": {
+        "2026-Q3": {
+          "docs": 2,
+          "weeks_hit": 2
+        },
+        "2026-Q4": {
+          "docs": 24,
+          "weeks_hit": 9
+        }
+      }
+    },
+    {
       "id": "agent_acts",
       "label": "Agent acts",
       "first_seen": "2026-10-27",
@@ -682,25 +701,6 @@
         "2026-Q4": {
           "docs": 23,
           "weeks_hit": 9
-        }
-      }
-    },
-    {
-      "id": "ki_agenten",
-      "label": "Ki agenten",
-      "first_seen": "2026-11-18",
-      "last_seen": "2026-12-08",
-      "patterns": [
-        "\\bki[- ]+agenten\\b"
-      ],
-      "quarters": {
-        "2026-Q3": {
-          "docs": 2,
-          "weeks_hit": 2
-        },
-        "2026-Q4": {
-          "docs": 23,
-          "weeks_hit": 8
         }
       }
     },
@@ -1484,40 +1484,40 @@
       }
     },
     {
-      "id": "reliable_evaluation",
-      "label": "Reliable evaluation",
-      "first_seen": "2026-09-02",
-      "last_seen": "2026-12-05",
+      "id": "agents_perform",
+      "label": "Agents perform",
+      "first_seen": "2026-07-31",
+      "last_seen": "2026-12-14",
       "patterns": [
-        "\\breliable[- ]+evaluation\\b"
+        "\\bagents[- ]+perform\\b"
       ],
       "quarters": {
         "2026-Q3": {
-          "docs": 9,
-          "weeks_hit": 7
-        },
-        "2026-Q4": {
-          "docs": 14,
-          "weeks_hit": 7
-        }
-      }
-    },
-    {
-      "id": "trading_agents",
-      "label": "Trading agents",
-      "first_seen": "2026-08-28",
-      "last_seen": "2026-12-06",
-      "patterns": [
-        "\\btrading[- ]+agents\\b"
-      ],
-      "quarters": {
-        "2026-Q3": {
-          "docs": 8,
+          "docs": 7,
           "weeks_hit": 6
         },
         "2026-Q4": {
           "docs": 14,
           "weeks_hit": 8
+        }
+      }
+    },
+    {
+      "id": "any_agent",
+      "label": "Any agent",
+      "first_seen": "2026-11-18",
+      "last_seen": "2026-12-14",
+      "patterns": [
+        "\\bany[- ]+agent\\b"
+      ],
+      "quarters": {
+        "2026-Q3": {
+          "docs": 3,
+          "weeks_hit": 2
+        },
+        "2026-Q4": {
+          "docs": 14,
+          "weeks_hit": 6
         }
       }
     }
