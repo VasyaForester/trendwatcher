@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T09:00:33.996242",
+  "updated_at": "2026-12-16T12:34:15.196019",
   "items": [
     {
       "id": "context_protocol",
@@ -24,7 +24,7 @@
       "id": "tool_call",
       "label": "Tool call",
       "first_seen": "2026-07-28",
-      "last_seen": "2026-12-15",
+      "last_seen": "2026-12-16",
       "patterns": [
         "\\btool[- ]+call\\b"
       ],
@@ -34,7 +34,7 @@
           "weeks_hit": 10
         },
         "2026-Q4": {
-          "docs": 80,
+          "docs": 81,
           "weeks_hit": 11
         }
       }
