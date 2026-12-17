@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T15:48:02.058055",
+  "updated_at": "2026-12-17T20:05:30.922058",
   "items": [
     {
       "id": "context_protocol",
@@ -1408,6 +1408,25 @@
       }
     },
     {
+      "id": "software_supply",
+      "label": "Software supply",
+      "first_seen": "2026-09-07",
+      "last_seen": "2026-12-17",
+      "patterns": [
+        "\\bsoftware[- ]+supply\\b"
+      ],
+      "quarters": {
+        "2026-Q3": {
+          "docs": 8,
+          "weeks_hit": 5
+        },
+        "2026-Q4": {
+          "docs": 16,
+          "weeks_hit": 7
+        }
+      }
+    },
+    {
       "id": "terminal_agents",
       "label": "Terminal agents",
       "first_seen": "2026-07-12",
@@ -1499,25 +1518,6 @@
         "2026-Q4": {
           "docs": 15,
           "weeks_hit": 6
-        }
-      }
-    },
-    {
-      "id": "agents_autonomously",
-      "label": "Agents autonomously",
-      "first_seen": "2026-08-28",
-      "last_seen": "2026-12-16",
-      "patterns": [
-        "\\bagents[- ]+autonomously\\b"
-      ],
-      "quarters": {
-        "2026-Q3": {
-          "docs": 7,
-          "weeks_hit": 6
-        },
-        "2026-Q4": {
-          "docs": 15,
-          "weeks_hit": 11
         }
       }
     }
