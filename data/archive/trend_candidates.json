@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T17:59:05.625328",
+  "updated_at": "2026-12-21T23:20:32.312375",
   "items": [
     {
       "id": "context_protocol",
@@ -404,7 +404,7 @@
       "id": "context_inference",
       "label": "Context inference",
       "first_seen": "2026-08-18",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-21",
       "patterns": [
         "\\bcontext[- ]+inference\\b"
       ],
@@ -414,8 +414,8 @@
           "weeks_hit": 12
         },
         "2026-Q4": {
-          "docs": 32,
-          "weeks_hit": 10
+          "docs": 33,
+          "weeks_hit": 11
         }
       }
     },
@@ -1256,6 +1256,25 @@
       }
     },
     {
+      "id": "agent_runtime",
+      "label": "Agent runtime",
+      "first_seen": "2026-09-09",
+      "last_seen": "2026-12-21",
+      "patterns": [
+        "\\bagent[- ]+runtime\\b"
+      ],
+      "quarters": {
+        "2026-Q3": {
+          "docs": 6,
+          "weeks_hit": 6
+        },
+        "2026-Q4": {
+          "docs": 18,
+          "weeks_hit": 8
+        }
+      }
+    },
+    {
       "id": "agents_read",
       "label": "Agents read",
       "first_seen": "2026-12-06",
@@ -1351,17 +1370,17 @@
       }
     },
     {
-      "id": "agent_runtime",
-      "label": "Agent runtime",
-      "first_seen": "2026-09-09",
-      "last_seen": "2026-12-15",
+      "id": "agentic_offensive",
+      "label": "Agentic offensive",
+      "first_seen": "2026-08-26",
+      "last_seen": "2026-12-21",
       "patterns": [
-        "\\bagent[- ]+runtime\\b"
+        "\\bagentic[- ]+offensive\\b"
       ],
       "quarters": {
         "2026-Q3": {
-          "docs": 6,
-          "weeks_hit": 6
+          "docs": 1,
+          "weeks_hit": 1
         },
         "2026-Q4": {
           "docs": 17,
@@ -1480,25 +1499,6 @@
         "2026-Q4": {
           "docs": 16,
           "weeks_hit": 8
-        }
-      }
-    },
-    {
-      "id": "agentic_offensive",
-      "label": "Agentic offensive",
-      "first_seen": "2026-08-26",
-      "last_seen": "2026-12-18",
-      "patterns": [
-        "\\bagentic[- ]+offensive\\b"
-      ],
-      "quarters": {
-        "2026-Q3": {
-          "docs": 1,
-          "weeks_hit": 1
-        },
-        "2026-Q4": {
-          "docs": 16,
-          "weeks_hit": 6
         }
       }
     },
