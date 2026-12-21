@@ -7139,7 +7139,182 @@
           "share": 0.036688
         }
       }
+    },
+    "2026-12-14": {
+      "week_start": "2026-12-14",
+      "captured_at": "2026-12-21T16:25:33.904881",
+      "documents": 1228,
+      "by_source_type": {
+        "vendor": 97,
+        "research": 740,
+        "news": 317,
+        "social": 45,
+        "vulnerability": 26,
+        "standards": 3
+      },
+      "tags": {
+        "adversarial_ml": {
+          "count": 1,
+          "share": 0.000814
+        },
+        "agent_harness": {
+          "count": 19,
+          "share": 0.015472
+        },
+        "agent_identity_trust": {
+          "count": 1,
+          "share": 0.000814
+        },
+        "agent_memory_security": {
+          "count": 1,
+          "share": 0.000814
+        },
+        "agent_permissions": {
+          "count": 1,
+          "share": 0.000814
+        },
+        "agent_security": {
+          "count": 21,
+          "share": 0.017101
+        },
+        "agent_swarm_security": {
+          "count": 3,
+          "share": 0.002443
+        },
+        "agentic_ai": {
+          "count": 93,
+          "share": 0.075733
+        },
+        "agentic_skill_security": {
+          "count": 1,
+          "share": 0.000814
+        },
+        "ai_codegen_security": {
+          "count": 3,
+          "share": 0.002443
+        },
+        "bias_fairness": {
+          "count": 2,
+          "share": 0.001629
+        },
+        "computer_use_agents": {
+          "count": 12,
+          "share": 0.009772
+        },
+        "data_exfiltration": {
+          "count": 4,
+          "share": 0.003257
+        },
+        "data_poisoning": {
+          "count": 6,
+          "share": 0.004886
+        },
+        "deepfake_fraud": {
+          "count": 11,
+          "share": 0.008958
+        },
+        "eval_containment_escape": {
+          "count": 3,
+          "share": 0.002443
+        },
+        "governance_regulation": {
+          "count": 5,
+          "share": 0.004072
+        },
+        "guardrails_defense": {
+          "count": 30,
+          "share": 0.02443
+        },
+        "indirect_prompt_injection": {
+          "count": 11,
+          "share": 0.008958
+        },
+        "jailbreak": {
+          "count": 13,
+          "share": 0.010586
+        },
+        "long_context_memory": {
+          "count": 26,
+          "share": 0.021173
+        },
+        "malware_abuse": {
+          "count": 9,
+          "share": 0.007329
+        },
+        "mcp_security": {
+          "count": 4,
+          "share": 0.003257
+        },
+        "misinformation": {
+          "count": 2,
+          "share": 0.001629
+        },
+        "model_drift": {
+          "count": 4,
+          "share": 0.003257
+        },
+        "model_efficiency": {
+          "count": 41,
+          "share": 0.033388
+        },
+        "model_theft": {
+          "count": 2,
+          "share": 0.001629
+        },
+        "multimodal_ai": {
+          "count": 58,
+          "share": 0.047231
+        },
+        "on_device_ai": {
+          "count": 10,
+          "share": 0.008143
+        },
+        "open_weights": {
+          "count": 12,
+          "share": 0.009772
+        },
+        "privacy": {
+          "count": 2,
+          "share": 0.001629
+        },
+        "prompt_injection": {
+          "count": 34,
+          "share": 0.027687
+        },
+        "rag_security": {
+          "count": 5,
+          "share": 0.004072
+        },
+        "reasoning_models": {
+          "count": 23,
+          "share": 0.01873
+        },
+        "red_teaming": {
+          "count": 11,
+          "share": 0.008958
+        },
+        "self_evolving_agents": {
+          "count": 31,
+          "share": 0.025244
+        },
+        "synthetic_data": {
+          "count": 4,
+          "share": 0.003257
+        },
+        "tool_calling_security": {
+          "count": 2,
+          "share": 0.001629
+        },
+        "vulnerability_cve": {
+          "count": 50,
+          "share": 0.040717
+        },
+        "world_models": {
+          "count": 65,
+          "share": 0.052932
+        }
+      }
     }
   },
-  "updated_at": "2026-12-20T22:46:17.093936"
+  "updated_at": "2026-12-21T16:25:33.906586"
 }
