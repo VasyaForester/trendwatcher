@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-25T21:01:32.659143",
+  "updated_at": "2026-12-26T01:58:14.952752",
   "items": [
     {
       "id": "context_protocol",
       "label": "Context protocol",
       "first_seen": "2026-07-06",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-25",
       "patterns": [
         "\\bcontext[- ]+protocol\\b"
       ],
@@ -15,7 +15,7 @@
           "weeks_hit": 13
         },
         "2026-Q4": {
-          "docs": 102,
+          "docs": 103,
           "weeks_hit": 13
         }
       }
