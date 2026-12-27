@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T15:31:01.744150",
+  "updated_at": "2026-12-27T20:26:58.783377",
   "items": [
     {
       "id": "context_protocol",
@@ -268,6 +268,25 @@
       }
     },
     {
+      "id": "sandbox_escape",
+      "label": "Sandbox escape",
+      "first_seen": "2026-07-20",
+      "last_seen": "2026-12-27",
+      "patterns": [
+        "\\bsandbox[- ]+escape\\b"
+      ],
+      "quarters": {
+        "2026-Q3": {
+          "docs": 7,
+          "weeks_hit": 4
+        },
+        "2026-Q4": {
+          "docs": 43,
+          "weeks_hit": 11
+        }
+      }
+    },
+    {
       "id": "agent_trajectories",
       "label": "Agent trajectories",
       "first_seen": "2026-07-10",
@@ -283,25 +302,6 @@
         "2026-Q4": {
           "docs": 42,
           "weeks_hit": 12
-        }
-      }
-    },
-    {
-      "id": "sandbox_escape",
-      "label": "Sandbox escape",
-      "first_seen": "2026-07-20",
-      "last_seen": "2026-12-23",
-      "patterns": [
-        "\\bsandbox[- ]+escape\\b"
-      ],
-      "quarters": {
-        "2026-Q3": {
-          "docs": 7,
-          "weeks_hit": 4
-        },
-        "2026-Q4": {
-          "docs": 42,
-          "weeks_hit": 11
         }
       }
     },
