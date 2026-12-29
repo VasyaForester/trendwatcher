@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-28T19:33:16.173657",
+  "updated_at": "2026-12-29T00:46:50.406086",
   "items": [
     {
       "id": "context_protocol",
       "label": "Context protocol",
       "first_seen": "2026-07-06",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-28",
       "patterns": [
         "\\bcontext[- ]+protocol\\b"
       ],
@@ -15,8 +15,8 @@
           "weeks_hit": 13
         },
         "2026-Q4": {
-          "docs": 104,
-          "weeks_hit": 13
+          "docs": 105,
+          "weeks_hit": 14
         }
       }
     },
@@ -515,6 +515,25 @@
       }
     },
     {
+      "id": "tool_execution",
+      "label": "Tool execution",
+      "first_seen": "2026-07-28",
+      "last_seen": "2026-12-28",
+      "patterns": [
+        "\\btool[- ]+execution\\b"
+      ],
+      "quarters": {
+        "2026-Q3": {
+          "docs": 15,
+          "weeks_hit": 8
+        },
+        "2026-Q4": {
+          "docs": 32,
+          "weeks_hit": 12
+        }
+      }
+    },
+    {
       "id": "external_memory",
       "label": "External memory",
       "first_seen": "2026-10-16",
@@ -530,25 +549,6 @@
         "2026-Q4": {
           "docs": 31,
           "weeks_hit": 12
-        }
-      }
-    },
-    {
-      "id": "tool_execution",
-      "label": "Tool execution",
-      "first_seen": "2026-07-28",
-      "last_seen": "2026-12-23",
-      "patterns": [
-        "\\btool[- ]+execution\\b"
-      ],
-      "quarters": {
-        "2026-Q3": {
-          "docs": 15,
-          "weeks_hit": 8
-        },
-        "2026-Q4": {
-          "docs": 31,
-          "weeks_hit": 11
         }
       }
     },
