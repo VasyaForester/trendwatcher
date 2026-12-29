@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T17:56:36.331171",
+  "updated_at": "2026-12-29T22:41:26.833089",
   "items": [
     {
       "id": "context_protocol",
@@ -21,6 +21,25 @@
       }
     },
     {
+      "id": "tool_call",
+      "label": "Tool call",
+      "first_seen": "2026-07-28",
+      "last_seen": "2026-12-29",
+      "patterns": [
+        "\\btool[- ]+call\\b"
+      ],
+      "quarters": {
+        "2026-Q3": {
+          "docs": 42,
+          "weeks_hit": 10
+        },
+        "2026-Q4": {
+          "docs": 90,
+          "weeks_hit": 13
+        }
+      }
+    },
+    {
       "id": "single_agent",
       "label": "Single agent",
       "first_seen": "2026-08-27",
@@ -36,25 +55,6 @@
         "2026-Q4": {
           "docs": 89,
           "weeks_hit": 14
-        }
-      }
-    },
-    {
-      "id": "tool_call",
-      "label": "Tool call",
-      "first_seen": "2026-07-28",
-      "last_seen": "2026-12-28",
-      "patterns": [
-        "\\btool[- ]+call\\b"
-      ],
-      "quarters": {
-        "2026-Q3": {
-          "docs": 42,
-          "weeks_hit": 10
-        },
-        "2026-Q4": {
-          "docs": 89,
-          "weeks_hit": 13
         }
       }
     },
