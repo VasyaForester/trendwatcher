@@ -1,6 +1,253 @@
 {
-  "updated_at": "2027-01-01T02:10:58.545793",
+  "updated_at": "2027-01-01T16:27:15.955978",
   "items": [
+    {
+      "id": "agents_buy",
+      "label": "Agents buy",
+      "first_seen": "2026-12-05",
+      "last_seen": "2027-01-01",
+      "patterns": [
+        "\\bagents[- ]+buy\\b"
+      ],
+      "quarters": {
+        "2026-Q4": {
+          "docs": 2,
+          "weeks_hit": 2
+        },
+        "2027-Q1": {
+          "docs": 1,
+          "weeks_hit": 1
+        }
+      }
+    },
+    {
+      "id": "agents_push",
+      "label": "Agents push",
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01",
+      "patterns": [
+        "\\bagents[- ]+push\\b"
+      ],
+      "quarters": {
+        "2026-Q4": {
+          "docs": 1,
+          "weeks_hit": 1
+        },
+        "2027-Q1": {
+          "docs": 1,
+          "weeks_hit": 1
+        }
+      }
+    },
+    {
+      "id": "agents_push_credential_stealing",
+      "label": "Agents push credential-stealing",
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01",
+      "patterns": [
+        "\\bagents[- ]+push[- ]+credential\\-stealing\\b"
+      ],
+      "quarters": {
+        "2026-Q4": {
+          "docs": 0,
+          "weeks_hit": 0
+        },
+        "2027-Q1": {
+          "docs": 1,
+          "weeks_hit": 1
+        }
+      }
+    },
+    {
+      "id": "agents_push_credential_stealing_code",
+      "label": "Agents push credential-stealing code",
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01",
+      "patterns": [
+        "\\bagents[- ]+push[- ]+credential\\-stealing[- ]+code\\b"
+      ],
+      "quarters": {
+        "2026-Q4": {
+          "docs": 0,
+          "weeks_hit": 0
+        },
+        "2027-Q1": {
+          "docs": 1,
+          "weeks_hit": 1
+        }
+      }
+    },
+    {
+      "id": "autonomous_penetration",
+      "label": "Autonomous penetration",
+      "first_seen": "2026-10-02",
+      "last_seen": "2027-01-01",
+      "patterns": [
+        "\\bautonomous[- ]+penetration\\b"
+      ],
+      "quarters": {
+        "2026-Q4": {
+          "docs": 4,
+          "weeks_hit": 4
+        },
+        "2027-Q1": {
+          "docs": 1,
+          "weeks_hit": 1
+        }
+      }
+    },
+    {
+      "id": "autonomous_penetration_testing",
+      "label": "Autonomous penetration testing",
+      "first_seen": "2026-10-02",
+      "last_seen": "2027-01-01",
+      "patterns": [
+        "\\bautonomous[- ]+penetration[- ]+testing\\b"
+      ],
+      "quarters": {
+        "2026-Q4": {
+          "docs": 4,
+          "weeks_hit": 4
+        },
+        "2027-Q1": {
+          "docs": 1,
+          "weeks_hit": 1
+        }
+      }
+    },
+    {
+      "id": "autonomous_pentesting",
+      "label": "Autonomous pentesting",
+      "first_seen": "2026-11-12",
+      "last_seen": "2027-01-01",
+      "patterns": [
+        "\\bautonomous[- ]+pentesting\\b"
+      ],
+      "quarters": {
+        "2026-Q4": {
+          "docs": 2,
+          "weeks_hit": 2
+        },
+        "2027-Q1": {
+          "docs": 1,
+          "weeks_hit": 1
+        }
+      }
+    },
+    {
+      "id": "credential_stealing_code",
+      "label": "Credential-stealing code",
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01",
+      "patterns": [
+        "\\bcredential\\-stealing[- ]+code\\b"
+      ],
+      "quarters": {
+        "2026-Q4": {
+          "docs": 0,
+          "weeks_hit": 0
+        },
+        "2027-Q1": {
+          "docs": 1,
+          "weeks_hit": 1
+        }
+      }
+    },
+    {
+      "id": "own_ai_agents",
+      "label": "Own ai agents",
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01",
+      "patterns": [
+        "\\bown[- ]+ai[- ]+agents\\b"
+      ],
+      "quarters": {
+        "2026-Q4": {
+          "docs": 2,
+          "weeks_hit": 2
+        },
+        "2027-Q1": {
+          "docs": 1,
+          "weeks_hit": 1
+        }
+      }
+    },
+    {
+      "id": "own_ai_agents_push",
+      "label": "Own ai agents push",
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01",
+      "patterns": [
+        "\\bown[- ]+ai[- ]+agents[- ]+push\\b"
+      ],
+      "quarters": {
+        "2026-Q4": {
+          "docs": 0,
+          "weeks_hit": 0
+        },
+        "2027-Q1": {
+          "docs": 1,
+          "weeks_hit": 1
+        }
+      }
+    },
+    {
+      "id": "push_credential_stealing",
+      "label": "Push credential-stealing",
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01",
+      "patterns": [
+        "\\bpush[- ]+credential\\-stealing\\b"
+      ],
+      "quarters": {
+        "2026-Q4": {
+          "docs": 0,
+          "weeks_hit": 0
+        },
+        "2027-Q1": {
+          "docs": 1,
+          "weeks_hit": 1
+        }
+      }
+    },
+    {
+      "id": "push_credential_stealing_code",
+      "label": "Push credential-stealing code",
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01",
+      "patterns": [
+        "\\bpush[- ]+credential\\-stealing[- ]+code\\b"
+      ],
+      "quarters": {
+        "2026-Q4": {
+          "docs": 0,
+          "weeks_hit": 0
+        },
+        "2027-Q1": {
+          "docs": 1,
+          "weeks_hit": 1
+        }
+      }
+    },
+    {
+      "id": "supply_chains",
+      "label": "Supply chains",
+      "first_seen": "2026-10-21",
+      "last_seen": "2027-01-01",
+      "patterns": [
+        "\\bsupply[- ]+chains\\b"
+      ],
+      "quarters": {
+        "2026-Q4": {
+          "docs": 10,
+          "weeks_hit": 8
+        },
+        "2027-Q1": {
+          "docs": 1,
+          "weeks_hit": 1
+        }
+      }
+    },
     {
       "id": "a2a_agents",
       "label": "A2a agents",
@@ -1262,253 +1509,6 @@
       "last_seen": "2026-10-07",
       "patterns": [
         "\\bactor\\-aligned[- ]+skill[- ]+proposals\\b"
-      ],
-      "quarters": {
-        "2026-Q4": {
-          "docs": 1,
-          "weeks_hit": 1
-        },
-        "2027-Q1": {
-          "docs": 0,
-          "weeks_hit": 0
-        }
-      }
-    },
-    {
-      "id": "actor_critic_based_agents",
-      "label": "Actor-critic based agents",
-      "first_seen": "2026-10-23",
-      "last_seen": "2026-10-23",
-      "patterns": [
-        "\\bactor\\-critic[- ]+based[- ]+agents\\b"
-      ],
-      "quarters": {
-        "2026-Q4": {
-          "docs": 1,
-          "weeks_hit": 1
-        },
-        "2027-Q1": {
-          "docs": 0,
-          "weeks_hit": 0
-        }
-      }
-    },
-    {
-      "id": "actors_use_agentic",
-      "label": "Actors use agentic",
-      "first_seen": "2026-11-05",
-      "last_seen": "2026-11-05",
-      "patterns": [
-        "\\bactors[- ]+use[- ]+agentic\\b"
-      ],
-      "quarters": {
-        "2026-Q4": {
-          "docs": 1,
-          "weeks_hit": 1
-        },
-        "2027-Q1": {
-          "docs": 0,
-          "weeks_hit": 0
-        }
-      }
-    },
-    {
-      "id": "adaptation_in_software_agents",
-      "label": "Adaptation in software agents",
-      "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17",
-      "patterns": [
-        "\\badaptation[- ]+in[- ]+software[- ]+agents\\b"
-      ],
-      "quarters": {
-        "2026-Q4": {
-          "docs": 2,
-          "weeks_hit": 1
-        },
-        "2027-Q1": {
-          "docs": 0,
-          "weeks_hit": 0
-        }
-      }
-    },
-    {
-      "id": "adaptation_or_poisoning",
-      "label": "Adaptation or poisoning",
-      "first_seen": "2026-11-22",
-      "last_seen": "2026-11-22",
-      "patterns": [
-        "\\badaptation[- ]+or[- ]+poisoning\\b"
-      ],
-      "quarters": {
-        "2026-Q4": {
-          "docs": 1,
-          "weeks_hit": 1
-        },
-        "2027-Q1": {
-          "docs": 0,
-          "weeks_hit": 0
-        }
-      }
-    },
-    {
-      "id": "adapting_coding_agents",
-      "label": "Adapting coding agents",
-      "first_seen": "2026-12-23",
-      "last_seen": "2026-12-23",
-      "patterns": [
-        "\\badapting[- ]+coding[- ]+agents\\b"
-      ],
-      "quarters": {
-        "2026-Q4": {
-          "docs": 1,
-          "weeks_hit": 1
-        },
-        "2027-Q1": {
-          "docs": 0,
-          "weeks_hit": 0
-        }
-      }
-    },
-    {
-      "id": "adaptive_agent",
-      "label": "Adaptive agent",
-      "first_seen": "2026-11-01",
-      "last_seen": "2026-12-04",
-      "patterns": [
-        "\\badaptive[- ]+agent\\b"
-      ],
-      "quarters": {
-        "2026-Q4": {
-          "docs": 2,
-          "weeks_hit": 2
-        },
-        "2027-Q1": {
-          "docs": 0,
-          "weeks_hit": 0
-        }
-      }
-    },
-    {
-      "id": "adaptive_agentic",
-      "label": "Adaptive agentic",
-      "first_seen": "2026-10-03",
-      "last_seen": "2026-11-29",
-      "patterns": [
-        "\\badaptive[- ]+agentic\\b"
-      ],
-      "quarters": {
-        "2026-Q4": {
-          "docs": 5,
-          "weeks_hit": 3
-        },
-        "2027-Q1": {
-          "docs": 0,
-          "weeks_hit": 0
-        }
-      }
-    },
-    {
-      "id": "adaptive_agentic_intelligence_framework",
-      "label": "Adaptive agentic intelligence framework",
-      "first_seen": "2026-10-21",
-      "last_seen": "2026-10-21",
-      "patterns": [
-        "\\badaptive[- ]+agentic[- ]+intelligence[- ]+framework\\b"
-      ],
-      "quarters": {
-        "2026-Q4": {
-          "docs": 1,
-          "weeks_hit": 1
-        },
-        "2027-Q1": {
-          "docs": 0,
-          "weeks_hit": 0
-        }
-      }
-    },
-    {
-      "id": "adaptive_agentic_reasoning",
-      "label": "Adaptive agentic reasoning",
-      "first_seen": "2026-10-03",
-      "last_seen": "2026-10-03",
-      "patterns": [
-        "\\badaptive[- ]+agentic[- ]+reasoning\\b"
-      ],
-      "quarters": {
-        "2026-Q4": {
-          "docs": 1,
-          "weeks_hit": 1
-        },
-        "2027-Q1": {
-          "docs": 0,
-          "weeks_hit": 0
-        }
-      }
-    },
-    {
-      "id": "adaptive_agents",
-      "label": "Adaptive agents",
-      "first_seen": "2026-10-12",
-      "last_seen": "2026-12-30",
-      "patterns": [
-        "\\badaptive[- ]+agents\\b"
-      ],
-      "quarters": {
-        "2026-Q4": {
-          "docs": 5,
-          "weeks_hit": 5
-        },
-        "2027-Q1": {
-          "docs": 0,
-          "weeks_hit": 0
-        }
-      }
-    },
-    {
-      "id": "adaptive_agents_require",
-      "label": "Adaptive agents require",
-      "first_seen": "2026-12-30",
-      "last_seen": "2026-12-30",
-      "patterns": [
-        "\\badaptive[- ]+agents[- ]+require\\b"
-      ],
-      "quarters": {
-        "2026-Q4": {
-          "docs": 1,
-          "weeks_hit": 1
-        },
-        "2027-Q1": {
-          "docs": 0,
-          "weeks_hit": 0
-        }
-      }
-    },
-    {
-      "id": "adaptive_audio_agent",
-      "label": "Adaptive audio agent",
-      "first_seen": "2026-11-13",
-      "last_seen": "2026-11-13",
-      "patterns": [
-        "\\badaptive[- ]+audio[- ]+agent\\b"
-      ],
-      "quarters": {
-        "2026-Q4": {
-          "docs": 1,
-          "weeks_hit": 1
-        },
-        "2027-Q1": {
-          "docs": 0,
-          "weeks_hit": 0
-        }
-      }
-    },
-    {
-      "id": "adaptive_audio_agent_framework",
-      "label": "Adaptive audio agent framework",
-      "first_seen": "2026-11-13",
-      "last_seen": "2026-11-13",
-      "patterns": [
-        "\\badaptive[- ]+audio[- ]+agent[- ]+framework\\b"
       ],
       "quarters": {
         "2026-Q4": {
