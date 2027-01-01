@@ -1,6 +1,25 @@
 {
-  "updated_at": "2027-01-01T16:27:15.955978",
+  "updated_at": "2027-01-01T21:14:35.001820",
   "items": [
+    {
+      "id": "agent_settings",
+      "label": "Agent settings",
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01",
+      "patterns": [
+        "\\bagent[- ]+settings\\b"
+      ],
+      "quarters": {
+        "2026-Q4": {
+          "docs": 14,
+          "weeks_hit": 8
+        },
+        "2027-Q1": {
+          "docs": 1,
+          "weeks_hit": 1
+        }
+      }
+    },
     {
       "id": "agents_buy",
       "label": "Agents buy",
@@ -135,6 +154,25 @@
       }
     },
     {
+      "id": "coding_agent_settings",
+      "label": "Coding agent settings",
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01",
+      "patterns": [
+        "\\bcoding[- ]+agent[- ]+settings\\b"
+      ],
+      "quarters": {
+        "2026-Q4": {
+          "docs": 0,
+          "weeks_hit": 0
+        },
+        "2027-Q1": {
+          "docs": 1,
+          "weeks_hit": 1
+        }
+      }
+    },
+    {
       "id": "credential_stealing_code",
       "label": "Credential-stealing code",
       "first_seen": "2027-01-01",
@@ -146,6 +184,44 @@
         "2026-Q4": {
           "docs": 0,
           "weeks_hit": 0
+        },
+        "2027-Q1": {
+          "docs": 1,
+          "weeks_hit": 1
+        }
+      }
+    },
+    {
+      "id": "hermes_agent",
+      "label": "Hermes agent",
+      "first_seen": "2026-11-27",
+      "last_seen": "2027-01-01",
+      "patterns": [
+        "\\bhermes[- ]+agent\\b"
+      ],
+      "quarters": {
+        "2026-Q4": {
+          "docs": 6,
+          "weeks_hit": 4
+        },
+        "2027-Q1": {
+          "docs": 1,
+          "weeks_hit": 1
+        }
+      }
+    },
+    {
+      "id": "injection_explained",
+      "label": "Injection explained",
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01",
+      "patterns": [
+        "\\binjection[- ]+explained\\b"
+      ],
+      "quarters": {
+        "2026-Q4": {
+          "docs": 1,
+          "weeks_hit": 1
         },
         "2027-Q1": {
           "docs": 1,
@@ -1433,82 +1509,6 @@
       "last_seen": "2026-12-10",
       "patterns": [
         "\\bactivationguard[- ]+detects[- ]+prompt\\b"
-      ],
-      "quarters": {
-        "2026-Q4": {
-          "docs": 1,
-          "weeks_hit": 1
-        },
-        "2027-Q1": {
-          "docs": 0,
-          "weeks_hit": 0
-        }
-      }
-    },
-    {
-      "id": "activationguard_to_detect_prompt",
-      "label": "Activationguard to detect prompt",
-      "first_seen": "2026-12-09",
-      "last_seen": "2026-12-09",
-      "patterns": [
-        "\\bactivationguard[- ]+to[- ]+detect[- ]+prompt\\b"
-      ],
-      "quarters": {
-        "2026-Q4": {
-          "docs": 1,
-          "weeks_hit": 1
-        },
-        "2027-Q1": {
-          "docs": 0,
-          "weeks_hit": 0
-        }
-      }
-    },
-    {
-      "id": "active_memory",
-      "label": "Active memory",
-      "first_seen": "2026-12-11",
-      "last_seen": "2026-12-21",
-      "patterns": [
-        "\\bactive[- ]+memory\\b"
-      ],
-      "quarters": {
-        "2026-Q4": {
-          "docs": 3,
-          "weeks_hit": 3
-        },
-        "2027-Q1": {
-          "docs": 0,
-          "weeks_hit": 0
-        }
-      }
-    },
-    {
-      "id": "actor_aligned_skill",
-      "label": "Actor-aligned skill",
-      "first_seen": "2026-10-07",
-      "last_seen": "2026-10-07",
-      "patterns": [
-        "\\bactor\\-aligned[- ]+skill\\b"
-      ],
-      "quarters": {
-        "2026-Q4": {
-          "docs": 1,
-          "weeks_hit": 1
-        },
-        "2027-Q1": {
-          "docs": 0,
-          "weeks_hit": 0
-        }
-      }
-    },
-    {
-      "id": "actor_aligned_skill_proposals",
-      "label": "Actor-aligned skill proposals",
-      "first_seen": "2026-10-07",
-      "last_seen": "2026-10-07",
-      "patterns": [
-        "\\bactor\\-aligned[- ]+skill[- ]+proposals\\b"
       ],
       "quarters": {
         "2026-Q4": {
