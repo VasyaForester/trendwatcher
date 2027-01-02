@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T21:14:35.001820",
+  "updated_at": "2027-01-02T00:36:52.222103",
   "items": [
     {
       "id": "agent_settings",
@@ -32,6 +32,63 @@
         "2026-Q4": {
           "docs": 2,
           "weeks_hit": 2
+        },
+        "2027-Q1": {
+          "docs": 1,
+          "weeks_hit": 1
+        }
+      }
+    },
+    {
+      "id": "agents_probed",
+      "label": "Agents probed",
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01",
+      "patterns": [
+        "\\bagents[- ]+probed\\b"
+      ],
+      "quarters": {
+        "2026-Q4": {
+          "docs": 1,
+          "weeks_hit": 1
+        },
+        "2027-Q1": {
+          "docs": 1,
+          "weeks_hit": 1
+        }
+      }
+    },
+    {
+      "id": "agents_probed_halopsa",
+      "label": "Agents probed halopsa",
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01",
+      "patterns": [
+        "\\bagents[- ]+probed[- ]+halopsa\\b"
+      ],
+      "quarters": {
+        "2026-Q4": {
+          "docs": 0,
+          "weeks_hit": 0
+        },
+        "2027-Q1": {
+          "docs": 1,
+          "weeks_hit": 1
+        }
+      }
+    },
+    {
+      "id": "agents_probed_halopsa_weeks",
+      "label": "Agents probed halopsa weeks",
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01",
+      "patterns": [
+        "\\bagents[- ]+probed[- ]+halopsa[- ]+weeks\\b"
+      ],
+      "quarters": {
+        "2026-Q4": {
+          "docs": 0,
+          "weeks_hit": 0
         },
         "2027-Q1": {
           "docs": 1,
@@ -84,6 +141,25 @@
       "last_seen": "2027-01-01",
       "patterns": [
         "\\bagents[- ]+push[- ]+credential\\-stealing[- ]+code\\b"
+      ],
+      "quarters": {
+        "2026-Q4": {
+          "docs": 0,
+          "weeks_hit": 0
+        },
+        "2027-Q1": {
+          "docs": 1,
+          "weeks_hit": 1
+        }
+      }
+    },
+    {
+      "id": "autonomous_ai_didn",
+      "label": "Autonomous ai didn",
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01",
+      "patterns": [
+        "\\bautonomous[- ]+ai[- ]+didn\\b"
       ],
       "quarters": {
         "2026-Q4": {
@@ -1433,82 +1509,6 @@
       "last_seen": "2026-10-01",
       "patterns": [
         "\\baction\\-relevant[- ]+memory\\b"
-      ],
-      "quarters": {
-        "2026-Q4": {
-          "docs": 1,
-          "weeks_hit": 1
-        },
-        "2027-Q1": {
-          "docs": 0,
-          "weeks_hit": 0
-        }
-      }
-    },
-    {
-      "id": "actions_in_our_evaluations",
-      "label": "Actions in our evaluations",
-      "first_seen": "2026-10-09",
-      "last_seen": "2026-10-09",
-      "patterns": [
-        "\\bactions[- ]+in[- ]+our[- ]+evaluations\\b"
-      ],
-      "quarters": {
-        "2026-Q4": {
-          "docs": 1,
-          "weeks_hit": 1
-        },
-        "2027-Q1": {
-          "docs": 0,
-          "weeks_hit": 0
-        }
-      }
-    },
-    {
-      "id": "actions_in_tool_using_agents",
-      "label": "Actions in tool-using agents",
-      "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
-      "patterns": [
-        "\\bactions[- ]+in[- ]+tool\\-using[- ]+agents\\b"
-      ],
-      "quarters": {
-        "2026-Q4": {
-          "docs": 1,
-          "weeks_hit": 1
-        },
-        "2027-Q1": {
-          "docs": 0,
-          "weeks_hit": 0
-        }
-      }
-    },
-    {
-      "id": "actions_to_agents",
-      "label": "Actions to agents",
-      "first_seen": "2026-12-16",
-      "last_seen": "2026-12-26",
-      "patterns": [
-        "\\bactions[- ]+to[- ]+agents\\b"
-      ],
-      "quarters": {
-        "2026-Q4": {
-          "docs": 3,
-          "weeks_hit": 3
-        },
-        "2027-Q1": {
-          "docs": 0,
-          "weeks_hit": 0
-        }
-      }
-    },
-    {
-      "id": "activationguard_detects_prompt",
-      "label": "Activationguard detects prompt",
-      "first_seen": "2026-12-10",
-      "last_seen": "2026-12-10",
-      "patterns": [
-        "\\bactivationguard[- ]+detects[- ]+prompt\\b"
       ],
       "quarters": {
         "2026-Q4": {
