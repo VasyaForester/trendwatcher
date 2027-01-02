@@ -1,6 +1,44 @@
 {
-  "updated_at": "2027-01-02T00:36:52.222103",
+  "updated_at": "2027-01-02T14:31:40.782293",
   "items": [
+    {
+      "id": "a2a_confirms",
+      "label": "A2a confirms",
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02",
+      "patterns": [
+        "\\ba2a[- ]+confirms\\b"
+      ],
+      "quarters": {
+        "2026-Q4": {
+          "docs": 0,
+          "weeks_hit": 0
+        },
+        "2027-Q1": {
+          "docs": 1,
+          "weeks_hit": 1
+        }
+      }
+    },
+    {
+      "id": "a2a_confirms_data_theft",
+      "label": "A2a confirms data theft",
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02",
+      "patterns": [
+        "\\ba2a[- ]+confirms[- ]+data[- ]+theft\\b"
+      ],
+      "quarters": {
+        "2026-Q4": {
+          "docs": 0,
+          "weeks_hit": 0
+        },
+        "2027-Q1": {
+          "docs": 1,
+          "weeks_hit": 1
+        }
+      }
+    },
     {
       "id": "agent_settings",
       "label": "Agent settings",
@@ -13,6 +51,25 @@
         "2026-Q4": {
           "docs": 14,
           "weeks_hit": 8
+        },
+        "2027-Q1": {
+          "docs": 1,
+          "weeks_hit": 1
+        }
+      }
+    },
+    {
+      "id": "agent_skills_safe",
+      "label": "Agent skills safe",
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02",
+      "patterns": [
+        "\\bagent[- ]+skills[- ]+safe\\b"
+      ],
+      "quarters": {
+        "2026-Q4": {
+          "docs": 0,
+          "weeks_hit": 0
         },
         "2027-Q1": {
           "docs": 1,
@@ -268,6 +325,25 @@
       }
     },
     {
+      "id": "enterprise_agentic",
+      "label": "Enterprise agentic",
+      "first_seen": "2026-11-09",
+      "last_seen": "2027-01-02",
+      "patterns": [
+        "\\benterprise[- ]+agentic\\b"
+      ],
+      "quarters": {
+        "2026-Q4": {
+          "docs": 3,
+          "weeks_hit": 3
+        },
+        "2027-Q1": {
+          "docs": 1,
+          "weeks_hit": 1
+        }
+      }
+    },
+    {
       "id": "hermes_agent",
       "label": "Hermes agent",
       "first_seen": "2026-11-27",
@@ -287,6 +363,25 @@
       }
     },
     {
+      "id": "hijack_ai_agents",
+      "label": "Hijack ai agents",
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02",
+      "patterns": [
+        "\\bhijack[- ]+ai[- ]+agents\\b"
+      ],
+      "quarters": {
+        "2026-Q4": {
+          "docs": 1,
+          "weeks_hit": 1
+        },
+        "2027-Q1": {
+          "docs": 1,
+          "weeks_hit": 1
+        }
+      }
+    },
+    {
       "id": "injection_explained",
       "label": "Injection explained",
       "first_seen": "2027-01-01",
@@ -298,6 +393,101 @@
         "2026-Q4": {
           "docs": 1,
           "weeks_hit": 1
+        },
+        "2027-Q1": {
+          "docs": 1,
+          "weeks_hit": 1
+        }
+      }
+    },
+    {
+      "id": "injection_in_desktop",
+      "label": "Injection in desktop",
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02",
+      "patterns": [
+        "\\binjection[- ]+in[- ]+desktop\\b"
+      ],
+      "quarters": {
+        "2026-Q4": {
+          "docs": 0,
+          "weeks_hit": 0
+        },
+        "2027-Q1": {
+          "docs": 1,
+          "weeks_hit": 1
+        }
+      }
+    },
+    {
+      "id": "italian_utility_a2a",
+      "label": "Italian utility a2a",
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02",
+      "patterns": [
+        "\\bitalian[- ]+utility[- ]+a2a\\b"
+      ],
+      "quarters": {
+        "2026-Q4": {
+          "docs": 0,
+          "weeks_hit": 0
+        },
+        "2027-Q1": {
+          "docs": 1,
+          "weeks_hit": 1
+        }
+      }
+    },
+    {
+      "id": "italian_utility_a2a_confirms",
+      "label": "Italian utility a2a confirms",
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02",
+      "patterns": [
+        "\\bitalian[- ]+utility[- ]+a2a[- ]+confirms\\b"
+      ],
+      "quarters": {
+        "2026-Q4": {
+          "docs": 0,
+          "weeks_hit": 0
+        },
+        "2027-Q1": {
+          "docs": 1,
+          "weeks_hit": 1
+        }
+      }
+    },
+    {
+      "id": "mcp_sandbox",
+      "label": "Mcp sandbox",
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02",
+      "patterns": [
+        "\\bmcp[- ]+sandbox\\b"
+      ],
+      "quarters": {
+        "2026-Q4": {
+          "docs": 0,
+          "weeks_hit": 0
+        },
+        "2027-Q1": {
+          "docs": 1,
+          "weeks_hit": 1
+        }
+      }
+    },
+    {
+      "id": "momentum_signals_enterprise_agentic",
+      "label": "Momentum signals enterprise agentic",
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02",
+      "patterns": [
+        "\\bmomentum[- ]+signals[- ]+enterprise[- ]+agentic\\b"
+      ],
+      "quarters": {
+        "2026-Q4": {
+          "docs": 0,
+          "weeks_hit": 0
         },
         "2027-Q1": {
           "docs": 1,
@@ -331,6 +521,44 @@
       "last_seen": "2027-01-01",
       "patterns": [
         "\\bown[- ]+ai[- ]+agents[- ]+push\\b"
+      ],
+      "quarters": {
+        "2026-Q4": {
+          "docs": 0,
+          "weeks_hit": 0
+        },
+        "2027-Q1": {
+          "docs": 1,
+          "weeks_hit": 1
+        }
+      }
+    },
+    {
+      "id": "proxy_and_mcp",
+      "label": "Proxy and mcp",
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02",
+      "patterns": [
+        "\\bproxy[- ]+and[- ]+mcp\\b"
+      ],
+      "quarters": {
+        "2026-Q4": {
+          "docs": 0,
+          "weeks_hit": 0
+        },
+        "2027-Q1": {
+          "docs": 1,
+          "weeks_hit": 1
+        }
+      }
+    },
+    {
+      "id": "proxy_and_mcp_sandbox",
+      "label": "Proxy and mcp sandbox",
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02",
+      "patterns": [
+        "\\bproxy[- ]+and[- ]+mcp[- ]+sandbox\\b"
       ],
       "quarters": {
         "2026-Q4": {
@@ -382,6 +610,63 @@
       }
     },
     {
+      "id": "security_proxy_and_mcp",
+      "label": "Security proxy and mcp",
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02",
+      "patterns": [
+        "\\bsecurity[- ]+proxy[- ]+and[- ]+mcp\\b"
+      ],
+      "quarters": {
+        "2026-Q4": {
+          "docs": 0,
+          "weeks_hit": 0
+        },
+        "2027-Q1": {
+          "docs": 1,
+          "weeks_hit": 1
+        }
+      }
+    },
+    {
+      "id": "signals_enterprise_agentic",
+      "label": "Signals enterprise agentic",
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02",
+      "patterns": [
+        "\\bsignals[- ]+enterprise[- ]+agentic\\b"
+      ],
+      "quarters": {
+        "2026-Q4": {
+          "docs": 0,
+          "weeks_hit": 0
+        },
+        "2027-Q1": {
+          "docs": 1,
+          "weeks_hit": 1
+        }
+      }
+    },
+    {
+      "id": "skills_safe",
+      "label": "Skills safe",
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02",
+      "patterns": [
+        "\\bskills[- ]+safe\\b"
+      ],
+      "quarters": {
+        "2026-Q4": {
+          "docs": 0,
+          "weeks_hit": 0
+        },
+        "2027-Q1": {
+          "docs": 1,
+          "weeks_hit": 1
+        }
+      }
+    },
+    {
       "id": "supply_chains",
       "label": "Supply chains",
       "first_seen": "2026-10-21",
@@ -393,6 +678,44 @@
         "2026-Q4": {
           "docs": 10,
           "weeks_hit": 8
+        },
+        "2027-Q1": {
+          "docs": 1,
+          "weeks_hit": 1
+        }
+      }
+    },
+    {
+      "id": "utility_a2a",
+      "label": "Utility a2a",
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02",
+      "patterns": [
+        "\\butility[- ]+a2a\\b"
+      ],
+      "quarters": {
+        "2026-Q4": {
+          "docs": 0,
+          "weeks_hit": 0
+        },
+        "2027-Q1": {
+          "docs": 1,
+          "weeks_hit": 1
+        }
+      }
+    },
+    {
+      "id": "utility_a2a_confirms",
+      "label": "Utility a2a confirms",
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02",
+      "patterns": [
+        "\\butility[- ]+a2a[- ]+confirms\\b"
+      ],
+      "quarters": {
+        "2026-Q4": {
+          "docs": 0,
+          "weeks_hit": 0
         },
         "2027-Q1": {
           "docs": 1,
@@ -1186,329 +1509,6 @@
       "last_seen": "2026-12-03",
       "patterns": [
         "\\baccounting[- ]+in[- ]+software\\-agent[- ]+evaluation\\b"
-      ],
-      "quarters": {
-        "2026-Q4": {
-          "docs": 1,
-          "weeks_hit": 1
-        },
-        "2027-Q1": {
-          "docs": 0,
-          "weeks_hit": 0
-        }
-      }
-    },
-    {
-      "id": "achieving_agentic",
-      "label": "Achieving agentic",
-      "first_seen": "2026-11-13",
-      "last_seen": "2026-11-13",
-      "patterns": [
-        "\\bachieving[- ]+agentic\\b"
-      ],
-      "quarters": {
-        "2026-Q4": {
-          "docs": 1,
-          "weeks_hit": 1
-        },
-        "2027-Q1": {
-          "docs": 0,
-          "weeks_hit": 0
-        }
-      }
-    },
-    {
-      "id": "acquires_orchestra",
-      "label": "Acquires orchestra",
-      "first_seen": "2026-10-20",
-      "last_seen": "2026-10-20",
-      "patterns": [
-        "\\bacquires[- ]+orchestra\\b"
-      ],
-      "quarters": {
-        "2026-Q4": {
-          "docs": 1,
-          "weeks_hit": 1
-        },
-        "2027-Q1": {
-          "docs": 0,
-          "weeks_hit": 0
-        }
-      }
-    },
-    {
-      "id": "acquires_orchestra_bio",
-      "label": "Acquires orchestra bio",
-      "first_seen": "2026-10-20",
-      "last_seen": "2026-10-20",
-      "patterns": [
-        "\\bacquires[- ]+orchestra[- ]+bio\\b"
-      ],
-      "quarters": {
-        "2026-Q4": {
-          "docs": 1,
-          "weeks_hit": 1
-        },
-        "2027-Q1": {
-          "docs": 0,
-          "weeks_hit": 0
-        }
-      }
-    },
-    {
-      "id": "acquisition_in_personal_agents",
-      "label": "Acquisition in personal agents",
-      "first_seen": "2026-10-22",
-      "last_seen": "2026-10-22",
-      "patterns": [
-        "\\bacquisition[- ]+in[- ]+personal[- ]+agents\\b"
-      ],
-      "quarters": {
-        "2026-Q4": {
-          "docs": 1,
-          "weeks_hit": 1
-        },
-        "2027-Q1": {
-          "docs": 0,
-          "weeks_hit": 0
-        }
-      }
-    },
-    {
-      "id": "acquisition_in_search_agents",
-      "label": "Acquisition in search agents",
-      "first_seen": "2026-10-19",
-      "last_seen": "2026-12-01",
-      "patterns": [
-        "\\bacquisition[- ]+in[- ]+search[- ]+agents\\b"
-      ],
-      "quarters": {
-        "2026-Q4": {
-          "docs": 2,
-          "weeks_hit": 2
-        },
-        "2027-Q1": {
-          "docs": 0,
-          "weeks_hit": 0
-        }
-      }
-    },
-    {
-      "id": "actbridge_agent",
-      "label": "Actbridge agent",
-      "first_seen": "2026-12-28",
-      "last_seen": "2026-12-28",
-      "patterns": [
-        "\\bactbridge[- ]+agent\\b"
-      ],
-      "quarters": {
-        "2026-Q4": {
-          "docs": 1,
-          "weeks_hit": 1
-        },
-        "2027-Q1": {
-          "docs": 0,
-          "weeks_hit": 0
-        }
-      }
-    },
-    {
-      "id": "action1_launches_mcp",
-      "label": "Action1 launches mcp",
-      "first_seen": "2026-12-10",
-      "last_seen": "2026-12-10",
-      "patterns": [
-        "\\baction1[- ]+launches[- ]+mcp\\b"
-      ],
-      "quarters": {
-        "2026-Q4": {
-          "docs": 1,
-          "weeks_hit": 1
-        },
-        "2027-Q1": {
-          "docs": 0,
-          "weeks_hit": 0
-        }
-      }
-    },
-    {
-      "id": "action1_launches_mcp_server",
-      "label": "Action1 launches mcp server",
-      "first_seen": "2026-12-10",
-      "last_seen": "2026-12-10",
-      "patterns": [
-        "\\baction1[- ]+launches[- ]+mcp[- ]+server\\b"
-      ],
-      "quarters": {
-        "2026-Q4": {
-          "docs": 1,
-          "weeks_hit": 1
-        },
-        "2027-Q1": {
-          "docs": 0,
-          "weeks_hit": 0
-        }
-      }
-    },
-    {
-      "id": "action_and_context",
-      "label": "Action and context",
-      "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
-      "patterns": [
-        "\\baction[- ]+and[- ]+context\\b"
-      ],
-      "quarters": {
-        "2026-Q4": {
-          "docs": 2,
-          "weeks_hit": 2
-        },
-        "2027-Q1": {
-          "docs": 0,
-          "weeks_hit": 0
-        }
-      }
-    },
-    {
-      "id": "action_and_context_control",
-      "label": "Action and context control",
-      "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
-      "patterns": [
-        "\\baction[- ]+and[- ]+context[- ]+control\\b"
-      ],
-      "quarters": {
-        "2026-Q4": {
-          "docs": 1,
-          "weeks_hit": 1
-        },
-        "2027-Q1": {
-          "docs": 0,
-          "weeks_hit": 0
-        }
-      }
-    },
-    {
-      "id": "action_conditioned_memory",
-      "label": "Action-conditioned memory",
-      "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17",
-      "patterns": [
-        "\\baction\\-conditioned[- ]+memory\\b"
-      ],
-      "quarters": {
-        "2026-Q4": {
-          "docs": 1,
-          "weeks_hit": 1
-        },
-        "2027-Q1": {
-          "docs": 0,
-          "weeks_hit": 0
-        }
-      }
-    },
-    {
-      "id": "action_conditioned_memory_intervention",
-      "label": "Action-conditioned memory intervention",
-      "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17",
-      "patterns": [
-        "\\baction\\-conditioned[- ]+memory[- ]+intervention\\b"
-      ],
-      "quarters": {
-        "2026-Q4": {
-          "docs": 1,
-          "weeks_hit": 1
-        },
-        "2027-Q1": {
-          "docs": 0,
-          "weeks_hit": 0
-        }
-      }
-    },
-    {
-      "id": "action_evaluation",
-      "label": "Action evaluation",
-      "first_seen": "2026-10-02",
-      "last_seen": "2026-10-16",
-      "patterns": [
-        "\\baction[- ]+evaluation\\b"
-      ],
-      "quarters": {
-        "2026-Q4": {
-          "docs": 2,
-          "weeks_hit": 2
-        },
-        "2027-Q1": {
-          "docs": 0,
-          "weeks_hit": 0
-        }
-      }
-    },
-    {
-      "id": "action_help_llm_agents",
-      "label": "Action help llm agents",
-      "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07",
-      "patterns": [
-        "\\baction[- ]+help[- ]+llm[- ]+agents\\b"
-      ],
-      "quarters": {
-        "2026-Q4": {
-          "docs": 1,
-          "weeks_hit": 1
-        },
-        "2027-Q1": {
-          "docs": 0,
-          "weeks_hit": 0
-        }
-      }
-    },
-    {
-      "id": "action_in_email_agents",
-      "label": "Action in email agents",
-      "first_seen": "2026-10-02",
-      "last_seen": "2026-10-02",
-      "patterns": [
-        "\\baction[- ]+in[- ]+email[- ]+agents\\b"
-      ],
-      "quarters": {
-        "2026-Q4": {
-          "docs": 1,
-          "weeks_hit": 1
-        },
-        "2027-Q1": {
-          "docs": 0,
-          "weeks_hit": 0
-        }
-      }
-    },
-    {
-      "id": "action_models_in_autonomous",
-      "label": "Action models in autonomous",
-      "first_seen": "2026-11-05",
-      "last_seen": "2026-11-05",
-      "patterns": [
-        "\\baction[- ]+models[- ]+in[- ]+autonomous\\b"
-      ],
-      "quarters": {
-        "2026-Q4": {
-          "docs": 1,
-          "weeks_hit": 1
-        },
-        "2027-Q1": {
-          "docs": 0,
-          "weeks_hit": 0
-        }
-      }
-    },
-    {
-      "id": "action_relevant_memory",
-      "label": "Action-relevant memory",
-      "first_seen": "2026-10-01",
-      "last_seen": "2026-10-01",
-      "patterns": [
-        "\\baction\\-relevant[- ]+memory\\b"
       ],
       "quarters": {
         "2026-Q4": {
