@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T14:31:40.782293",
+  "updated_at": "2027-01-02T19:15:44.501711",
   "items": [
     {
       "id": "a2a_confirms",
@@ -27,6 +27,44 @@
       "last_seen": "2027-01-02",
       "patterns": [
         "\\ba2a[- ]+confirms[- ]+data[- ]+theft\\b"
+      ],
+      "quarters": {
+        "2026-Q4": {
+          "docs": 0,
+          "weeks_hit": 0
+        },
+        "2027-Q1": {
+          "docs": 1,
+          "weeks_hit": 1
+        }
+      }
+    },
+    {
+      "id": "agent_every_cybersecurity",
+      "label": "Agent every cybersecurity",
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02",
+      "patterns": [
+        "\\bagent[- ]+every[- ]+cybersecurity\\b"
+      ],
+      "quarters": {
+        "2026-Q4": {
+          "docs": 0,
+          "weeks_hit": 0
+        },
+        "2027-Q1": {
+          "docs": 1,
+          "weeks_hit": 1
+        }
+      }
+    },
+    {
+      "id": "agent_every_cybersecurity_researcher",
+      "label": "Agent every cybersecurity researcher",
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02",
+      "patterns": [
+        "\\bagent[- ]+every[- ]+cybersecurity[- ]+researcher\\b"
       ],
       "quarters": {
         "2026-Q4": {
@@ -89,6 +127,63 @@
         "2026-Q4": {
           "docs": 2,
           "weeks_hit": 2
+        },
+        "2027-Q1": {
+          "docs": 1,
+          "weeks_hit": 1
+        }
+      }
+    },
+    {
+      "id": "agents_chained",
+      "label": "Agents chained",
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02",
+      "patterns": [
+        "\\bagents[- ]+chained\\b"
+      ],
+      "quarters": {
+        "2026-Q4": {
+          "docs": 0,
+          "weeks_hit": 0
+        },
+        "2027-Q1": {
+          "docs": 1,
+          "weeks_hit": 1
+        }
+      }
+    },
+    {
+      "id": "agents_chained_github",
+      "label": "Agents chained github",
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02",
+      "patterns": [
+        "\\bagents[- ]+chained[- ]+github\\b"
+      ],
+      "quarters": {
+        "2026-Q4": {
+          "docs": 0,
+          "weeks_hit": 0
+        },
+        "2027-Q1": {
+          "docs": 1,
+          "weeks_hit": 1
+        }
+      }
+    },
+    {
+      "id": "agents_chained_github_actions",
+      "label": "Agents chained github actions",
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02",
+      "patterns": [
+        "\\bagents[- ]+chained[- ]+github[- ]+actions\\b"
+      ],
+      "quarters": {
+        "2026-Q4": {
+          "docs": 0,
+          "weeks_hit": 0
         },
         "2027-Q1": {
           "docs": 1,
@@ -230,6 +325,25 @@
       }
     },
     {
+      "id": "autonomous_ai_powered",
+      "label": "Autonomous ai-powered",
+      "first_seen": "2026-12-02",
+      "last_seen": "2027-01-02",
+      "patterns": [
+        "\\bautonomous[- ]+ai\\-powered\\b"
+      ],
+      "quarters": {
+        "2026-Q4": {
+          "docs": 2,
+          "weeks_hit": 1
+        },
+        "2027-Q1": {
+          "docs": 1,
+          "weeks_hit": 1
+        }
+      }
+    },
+    {
       "id": "autonomous_penetration",
       "label": "Autonomous penetration",
       "first_seen": "2026-10-02",
@@ -287,6 +401,82 @@
       }
     },
     {
+      "id": "chain_attacks",
+      "label": "Chain attacks",
+      "first_seen": "2026-11-12",
+      "last_seen": "2027-01-02",
+      "patterns": [
+        "\\bchain[- ]+attacks\\b"
+      ],
+      "quarters": {
+        "2026-Q4": {
+          "docs": 5,
+          "weeks_hit": 4
+        },
+        "2027-Q1": {
+          "docs": 1,
+          "weeks_hit": 1
+        }
+      }
+    },
+    {
+      "id": "chained_github",
+      "label": "Chained github",
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02",
+      "patterns": [
+        "\\bchained[- ]+github\\b"
+      ],
+      "quarters": {
+        "2026-Q4": {
+          "docs": 0,
+          "weeks_hit": 0
+        },
+        "2027-Q1": {
+          "docs": 1,
+          "weeks_hit": 1
+        }
+      }
+    },
+    {
+      "id": "chained_github_actions",
+      "label": "Chained github actions",
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02",
+      "patterns": [
+        "\\bchained[- ]+github[- ]+actions\\b"
+      ],
+      "quarters": {
+        "2026-Q4": {
+          "docs": 0,
+          "weeks_hit": 0
+        },
+        "2027-Q1": {
+          "docs": 1,
+          "weeks_hit": 1
+        }
+      }
+    },
+    {
+      "id": "chained_github_actions_flaws",
+      "label": "Chained github actions flaws",
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02",
+      "patterns": [
+        "\\bchained[- ]+github[- ]+actions[- ]+flaws\\b"
+      ],
+      "quarters": {
+        "2026-Q4": {
+          "docs": 0,
+          "weeks_hit": 0
+        },
+        "2027-Q1": {
+          "docs": 1,
+          "weeks_hit": 1
+        }
+      }
+    },
+    {
       "id": "coding_agent_settings",
       "label": "Coding agent settings",
       "first_seen": "2027-01-01",
@@ -336,6 +526,63 @@
         "2026-Q4": {
           "docs": 3,
           "weeks_hit": 3
+        },
+        "2027-Q1": {
+          "docs": 1,
+          "weeks_hit": 1
+        }
+      }
+    },
+    {
+      "id": "ethical_hacking_agent",
+      "label": "Ethical hacking agent",
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02",
+      "patterns": [
+        "\\bethical[- ]+hacking[- ]+agent\\b"
+      ],
+      "quarters": {
+        "2026-Q4": {
+          "docs": 0,
+          "weeks_hit": 0
+        },
+        "2027-Q1": {
+          "docs": 1,
+          "weeks_hit": 1
+        }
+      }
+    },
+    {
+      "id": "hacking_agent",
+      "label": "Hacking agent",
+      "first_seen": "2026-11-06",
+      "last_seen": "2027-01-02",
+      "patterns": [
+        "\\bhacking[- ]+agent\\b"
+      ],
+      "quarters": {
+        "2026-Q4": {
+          "docs": 2,
+          "weeks_hit": 2
+        },
+        "2027-Q1": {
+          "docs": 1,
+          "weeks_hit": 1
+        }
+      }
+    },
+    {
+      "id": "hacking_agent_every_cybersecurity",
+      "label": "Hacking agent every cybersecurity",
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02",
+      "patterns": [
+        "\\bhacking[- ]+agent[- ]+every[- ]+cybersecurity\\b"
+      ],
+      "quarters": {
+        "2026-Q4": {
+          "docs": 0,
+          "weeks_hit": 0
         },
         "2027-Q1": {
           "docs": 1,
@@ -659,6 +906,82 @@
         "2026-Q4": {
           "docs": 0,
           "weeks_hit": 0
+        },
+        "2027-Q1": {
+          "docs": 1,
+          "weeks_hit": 1
+        }
+      }
+    },
+    {
+      "id": "software_supply",
+      "label": "Software supply",
+      "first_seen": "2026-11-09",
+      "last_seen": "2027-01-02",
+      "patterns": [
+        "\\bsoftware[- ]+supply\\b"
+      ],
+      "quarters": {
+        "2026-Q4": {
+          "docs": 21,
+          "weeks_hit": 8
+        },
+        "2027-Q1": {
+          "docs": 1,
+          "weeks_hit": 1
+        }
+      }
+    },
+    {
+      "id": "software_supply_chain",
+      "label": "Software supply chain",
+      "first_seen": "2026-11-09",
+      "last_seen": "2027-01-02",
+      "patterns": [
+        "\\bsoftware[- ]+supply[- ]+chain\\b"
+      ],
+      "quarters": {
+        "2026-Q4": {
+          "docs": 19,
+          "weeks_hit": 8
+        },
+        "2027-Q1": {
+          "docs": 1,
+          "weeks_hit": 1
+        }
+      }
+    },
+    {
+      "id": "software_supply_chain_attacks",
+      "label": "Software supply chain attacks",
+      "first_seen": "2026-11-23",
+      "last_seen": "2027-01-02",
+      "patterns": [
+        "\\bsoftware[- ]+supply[- ]+chain[- ]+attacks\\b"
+      ],
+      "quarters": {
+        "2026-Q4": {
+          "docs": 1,
+          "weeks_hit": 1
+        },
+        "2027-Q1": {
+          "docs": 1,
+          "weeks_hit": 1
+        }
+      }
+    },
+    {
+      "id": "supply_chain_attacks",
+      "label": "Supply chain attacks",
+      "first_seen": "2026-11-12",
+      "last_seen": "2027-01-02",
+      "patterns": [
+        "\\bsupply[- ]+chain[- ]+attacks\\b"
+      ],
+      "quarters": {
+        "2026-Q4": {
+          "docs": 5,
+          "weeks_hit": 4
         },
         "2027-Q1": {
           "docs": 1,
@@ -1186,329 +1509,6 @@
       "last_seen": "2026-12-14",
       "patterns": [
         "\\baccelerating[- ]+os[- ]+agent[- ]+serving\\b"
-      ],
-      "quarters": {
-        "2026-Q4": {
-          "docs": 1,
-          "weeks_hit": 1
-        },
-        "2027-Q1": {
-          "docs": 0,
-          "weeks_hit": 0
-        }
-      }
-    },
-    {
-      "id": "accelerating_skill_centric",
-      "label": "Accelerating skill-centric",
-      "first_seen": "2026-11-16",
-      "last_seen": "2026-11-16",
-      "patterns": [
-        "\\baccelerating[- ]+skill\\-centric\\b"
-      ],
-      "quarters": {
-        "2026-Q4": {
-          "docs": 1,
-          "weeks_hit": 1
-        },
-        "2027-Q1": {
-          "docs": 0,
-          "weeks_hit": 0
-        }
-      }
-    },
-    {
-      "id": "accelerating_skill_centric_manipulation",
-      "label": "Accelerating skill-centric manipulation",
-      "first_seen": "2026-11-16",
-      "last_seen": "2026-11-16",
-      "patterns": [
-        "\\baccelerating[- ]+skill\\-centric[- ]+manipulation\\b"
-      ],
-      "quarters": {
-        "2026-Q4": {
-          "docs": 1,
-          "weeks_hit": 1
-        },
-        "2027-Q1": {
-          "docs": 0,
-          "weeks_hit": 0
-        }
-      }
-    },
-    {
-      "id": "accelerating_skill_centric_manipulation_planning",
-      "label": "Accelerating skill-centric manipulation planning",
-      "first_seen": "2026-11-16",
-      "last_seen": "2026-11-16",
-      "patterns": [
-        "\\baccelerating[- ]+skill\\-centric[- ]+manipulation[- ]+planning\\b"
-      ],
-      "quarters": {
-        "2026-Q4": {
-          "docs": 1,
-          "weeks_hit": 1
-        },
-        "2027-Q1": {
-          "docs": 0,
-          "weeks_hit": 0
-        }
-      }
-    },
-    {
-      "id": "accept_memory",
-      "label": "Accept memory",
-      "first_seen": "2026-11-20",
-      "last_seen": "2026-11-20",
-      "patterns": [
-        "\\baccept[- ]+memory\\b"
-      ],
-      "quarters": {
-        "2026-Q4": {
-          "docs": 1,
-          "weeks_hit": 1
-        },
-        "2027-Q1": {
-          "docs": 0,
-          "weeks_hit": 0
-        }
-      }
-    },
-    {
-      "id": "access_modes_and_memory",
-      "label": "Access modes and memory",
-      "first_seen": "2026-11-17",
-      "last_seen": "2026-11-17",
-      "patterns": [
-        "\\baccess[- ]+modes[- ]+and[- ]+memory\\b"
-      ],
-      "quarters": {
-        "2026-Q4": {
-          "docs": 1,
-          "weeks_hit": 1
-        },
-        "2027-Q1": {
-          "docs": 0,
-          "weeks_hit": 0
-        }
-      }
-    },
-    {
-      "id": "access_to_ai_agents",
-      "label": "Access to ai agents",
-      "first_seen": "2026-11-24",
-      "last_seen": "2026-11-24",
-      "patterns": [
-        "\\baccess[- ]+to[- ]+ai[- ]+agents\\b"
-      ],
-      "quarters": {
-        "2026-Q4": {
-          "docs": 1,
-          "weeks_hit": 1
-        },
-        "2027-Q1": {
-          "docs": 0,
-          "weeks_hit": 0
-        }
-      }
-    },
-    {
-      "id": "access_to_long_term_memory",
-      "label": "Access to long-term memory",
-      "first_seen": "2026-12-27",
-      "last_seen": "2026-12-27",
-      "patterns": [
-        "\\baccess[- ]+to[- ]+long\\-term[- ]+memory\\b"
-      ],
-      "quarters": {
-        "2026-Q4": {
-          "docs": 1,
-          "weeks_hit": 1
-        },
-        "2027-Q1": {
-          "docs": 0,
-          "weeks_hit": 0
-        }
-      }
-    },
-    {
-      "id": "access_tools",
-      "label": "Access tools",
-      "first_seen": "2026-12-01",
-      "last_seen": "2026-12-01",
-      "patterns": [
-        "\\baccess[- ]+tools\\b"
-      ],
-      "quarters": {
-        "2026-Q4": {
-          "docs": 2,
-          "weeks_hit": 2
-        },
-        "2027-Q1": {
-          "docs": 0,
-          "weeks_hit": 0
-        }
-      }
-    },
-    {
-      "id": "accessibility_plugin",
-      "label": "Accessibility plugin",
-      "first_seen": "2026-10-03",
-      "last_seen": "2026-10-03",
-      "patterns": [
-        "\\baccessibility[- ]+plugin\\b"
-      ],
-      "quarters": {
-        "2026-Q4": {
-          "docs": 1,
-          "weeks_hit": 1
-        },
-        "2027-Q1": {
-          "docs": 0,
-          "weeks_hit": 0
-        }
-      }
-    },
-    {
-      "id": "account_hijack",
-      "label": "Account hijack",
-      "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17",
-      "patterns": [
-        "\\baccount[- ]+hijack\\b"
-      ],
-      "quarters": {
-        "2026-Q4": {
-          "docs": 1,
-          "weeks_hit": 1
-        },
-        "2027-Q1": {
-          "docs": 0,
-          "weeks_hit": 0
-        }
-      }
-    },
-    {
-      "id": "accountability_back_to_agent_powered",
-      "label": "Accountability back to agent-powered",
-      "first_seen": "2026-12-08",
-      "last_seen": "2026-12-08",
-      "patterns": [
-        "\\baccountability[- ]+back[- ]+to[- ]+agent\\-powered\\b"
-      ],
-      "quarters": {
-        "2026-Q4": {
-          "docs": 1,
-          "weeks_hit": 1
-        },
-        "2027-Q1": {
-          "docs": 0,
-          "weeks_hit": 0
-        }
-      }
-    },
-    {
-      "id": "accountability_in_ai_delegation",
-      "label": "Accountability in ai delegation",
-      "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07",
-      "patterns": [
-        "\\baccountability[- ]+in[- ]+ai[- ]+delegation\\b"
-      ],
-      "quarters": {
-        "2026-Q4": {
-          "docs": 1,
-          "weeks_hit": 1
-        },
-        "2027-Q1": {
-          "docs": 0,
-          "weeks_hit": 0
-        }
-      }
-    },
-    {
-      "id": "accountable_ai_agents",
-      "label": "Accountable ai agents",
-      "first_seen": "2026-11-09",
-      "last_seen": "2026-11-09",
-      "patterns": [
-        "\\baccountable[- ]+ai[- ]+agents\\b"
-      ],
-      "quarters": {
-        "2026-Q4": {
-          "docs": 1,
-          "weeks_hit": 1
-        },
-        "2027-Q1": {
-          "docs": 0,
-          "weeks_hit": 0
-        }
-      }
-    },
-    {
-      "id": "accounting_agents",
-      "label": "Accounting agents",
-      "first_seen": "2026-11-30",
-      "last_seen": "2026-11-30",
-      "patterns": [
-        "\\baccounting[- ]+agents\\b"
-      ],
-      "quarters": {
-        "2026-Q4": {
-          "docs": 1,
-          "weeks_hit": 1
-        },
-        "2027-Q1": {
-          "docs": 0,
-          "weeks_hit": 0
-        }
-      }
-    },
-    {
-      "id": "accounting_agents_actually",
-      "label": "Accounting agents actually",
-      "first_seen": "2026-11-30",
-      "last_seen": "2026-11-30",
-      "patterns": [
-        "\\baccounting[- ]+agents[- ]+actually\\b"
-      ],
-      "quarters": {
-        "2026-Q4": {
-          "docs": 1,
-          "weeks_hit": 1
-        },
-        "2027-Q1": {
-          "docs": 0,
-          "weeks_hit": 0
-        }
-      }
-    },
-    {
-      "id": "accounting_agents_actually_lose",
-      "label": "Accounting agents actually lose",
-      "first_seen": "2026-11-30",
-      "last_seen": "2026-11-30",
-      "patterns": [
-        "\\baccounting[- ]+agents[- ]+actually[- ]+lose\\b"
-      ],
-      "quarters": {
-        "2026-Q4": {
-          "docs": 1,
-          "weeks_hit": 1
-        },
-        "2027-Q1": {
-          "docs": 0,
-          "weeks_hit": 0
-        }
-      }
-    },
-    {
-      "id": "accounting_in_software_agent_evaluation",
-      "label": "Accounting in software-agent evaluation",
-      "first_seen": "2026-12-03",
-      "last_seen": "2026-12-03",
-      "patterns": [
-        "\\baccounting[- ]+in[- ]+software\\-agent[- ]+evaluation\\b"
       ],
       "quarters": {
         "2026-Q4": {
